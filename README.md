@@ -35,7 +35,7 @@ replaced `b11551-cuda13.4` on 2026-10-30, and `b11551` was removed that day
 `b11669-cuda13.4` (llama.cpp v0.7.0) was used on 2026-10-27 and removed on 2026-10-28
 because it performed worse for the user. `b11269-cuda13.4` was removed on 2026-10-22
 and `b11827-cuda13.4`, which `flint` used until its retirement, on 2026-10-26; all five
-can be reinstalled. The only exception is `qwen4-35b-a3b`, which pins `b12974-cuda13.5`
+can be reinstalled. The only exceptions are `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored`, which pin `b12974-cuda13.5`
 since 2026-12-04: `b12359` cannot load its `qwen4` pre-tokenizer
 ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b.md)).
 
@@ -89,7 +89,7 @@ On 2026-11-25 Inkling 2 Mini came back at the user's request on a new engine, [B
 
 On 2026-11-28 Strata moved to 0.2.23: the Qwen3.8 Flash Next launchers without a suffix run it, the `-0.2.22` launchers stay as a fallback, and 0.2.20 was removed after the user measured 0.2.22 clearly ahead of it. The same day `inkling-2-mini-gsq-rco-iq3_s` (ISTA-DASLab's GSQ-RCO IQ3_S GGUF of Inkling 2 Mini, which 0.2.23 runs with its own kernels and the DFlash 2 drafter) joined the `strata/` sub-root in text and vision profiles at 131K and 262K, next to the Basalt build. Its profiles were not run, at the user's request ([changelog](docs/changelog/2026-11-28-strata-0.2.23-inkling-2-mini-gsq-rco-iq3_s.md)).
 
-On 2026-12-04 `qwen4-35b-a3b` (the Unsloth `UD-Q4_K_XL` build of Qwen4-35B-A3B, with an F16 projector) joined in text and vision profiles at 262K, on its own runtime `b12974-cuda13.5`. Its GGUF is split in two: the second file holds only the n-gram (engram) table, which the launchers name with `--shard` and `--fit` keeps in system RAM. 1M profiles were measured and dropped at the user's request ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b.md)). The same day both profiles gained `--moe-cache-mib 4096`, a GPU cache for the most used CPU experts, and the text profile moved to batch 2048 ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-moe-cache.md)). Text and vision profiles at 131K followed, not yet run ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-131k.md)).
+On 2026-12-04 `qwen4-35b-a3b` (the Unsloth `UD-Q4_K_XL` build of Qwen4-35B-A3B, with an F16 projector) joined in text and vision profiles at 262K, on its own runtime `b12974-cuda13.5`. Its GGUF is split in two: the second file holds only the n-gram (engram) table, which the launchers name with `--shard` and `--fit` keeps in system RAM. 1M profiles were measured and dropped at the user's request ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b.md)). The same day both profiles gained `--moe-cache-mib 4096`, a GPU cache for the most used CPU experts, and the text profile moved to batch 2048 ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-moe-cache.md)). Text and vision profiles at 131K followed, not yet run ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-131k.md)). `qwen4-35b-a3b-uncensored` (AtomicChat's abliterated `AD-Q4_K_M`, a single file with the engram table) joined the same day with the same four profiles and settings; its profiles were not run, at the user's request ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-uncensored.md)).
 
 The publisher is the Hugging Face organization whose GGUF files are installed; each
 manifest pins the exact repository and revision.
@@ -114,6 +114,7 @@ manifest pins the exact repository and revision.
 | `gemma-4-12b-uncensored-balanced` | `HauhauCS` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-mtp-131k-1024`, `agentic-auto-mtp-262k-1024`, `agentic-auto-vision-131k-2048`, `agentic-auto-vision-262k-2048` | `gemma-4-12b-uncensored-balanced-131k`, `gemma-4-12b-uncensored-balanced-262k`, `gemma-4-12b-uncensored-balanced-mtp-131k`, `gemma-4-12b-uncensored-balanced-mtp-262k`, `gemma-4-12b-uncensored-balanced-vision-131k`, `gemma-4-12b-uncensored-balanced-vision-262k` |
 | `gemma-4-e4b-it-qat` | `google` | `agentic-auto-131k-1024`, `agentic-auto-vision-131k-1024` | `gemma-4-e4b-it-qat-131k`, `gemma-4-e4b-it-qat-vision-131k` |
 | `qwen4-35b-a3b` | `unsloth` | `agentic-auto-131k-2048`, `agentic-auto-262k-2048`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `qwen4-35b-a3b-131k`, `qwen4-35b-a3b-262k`, `qwen4-35b-a3b-vision-131k`, `qwen4-35b-a3b-vision-262k` |
+| `qwen4-35b-a3b-uncensored` | `AtomicChat` | `agentic-auto-131k-2048`, `agentic-auto-262k-2048`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `qwen4-35b-a3b-uncensored-131k`, `qwen4-35b-a3b-uncensored-262k`, `qwen4-35b-a3b-uncensored-vision-131k`, `qwen4-35b-a3b-uncensored-vision-262k` |
 
 ## Repository Structure
 
@@ -143,8 +144,9 @@ manifest pins the exact repository and revision.
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup/Install-LlamaRuntime.ps1
 ```
 
-The default is `b12359`, the build every launcher except `qwen4-35b-a3b` uses; `-Version b11981` reinstalls
-the previous pinned build if a rollback is needed, and `-Version b12974` installs the build of `qwen4-35b-a3b`.
+The default is `b12359`, the build every launcher except those of `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored`
+uses; `-Version b11981` reinstalls the previous pinned build if a rollback is needed, and `-Version b12974` installs
+the build of both Qwen4 models.
 
 2. Download a model:
 

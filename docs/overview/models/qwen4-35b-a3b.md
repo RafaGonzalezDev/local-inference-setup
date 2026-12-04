@@ -71,7 +71,8 @@ Detalle en `logs/validation/qwen4-35b-a3b-20261204/RESULTS.md`.
 
 ## Límites y no verificado
 
-- Perfiles de 131K sin arrancar ni calibrar. ni varias imágenes por petición. La caché de expertos baja la lectura del prompt en visión (899 frente a 1.363 t/s a 208K).
+- Perfiles de 131K sin arrancar ni calibrar.
+- No se probó un prompt de más de 208K tokens ni varias imágenes por petición. La caché de expertos baja la lectura del prompt en visión (899 frente a 1.363 t/s a 208K).
 - Sin comparación de calidad con Qwen3.6 ni con otras cuantizaciones o tablas engram.
 - DSH, Pi y OpenCode no pueden enviar `reasoning_effort: "medium"` a este modelo (ver el changelog).
 - Los perfiles escuchan en `0.0.0.0:8080` sin autenticación: solo red privada de confianza y un perfil a la vez.
