@@ -40,11 +40,19 @@ there. The drafter was built by hand with the same three tools and arguments, an
 | `start-vision-262k.cmd` | `qwen4-35b-a3b-strata-vision-262k` | 262144 | yes, on the CPU |
 | `start-text-512k.cmd` | `qwen4-35b-a3b-strata-512k` | 524288 | no |
 | `start-vision-512k.cmd` | `qwen4-35b-a3b-strata-vision-512k` | 524288 | yes, on the CPU |
+| `start-text-1m.cmd` | `qwen4-35b-a3b-strata-1m` | 1048576 (native) | no |
+| `start-vision-1m.cmd` | `qwen4-35b-a3b-strata-vision-1m` | 1048576 (native) | yes, on the CPU |
 
 - **Engine flags.** These are the ones `strata install` wrote:
-  - `--expert-cache auto --prefill 4096 --vram-reserve-mib 512`;
+  - `--expert-cache auto --prefill 4096`;
+  - `--vram-reserve-mib 1536` instead of Strata's 512 (2026-12-04), the same as the Flash-Next profiles. The expert
+    cache fills the card, so the desktop could leave only 100 MiB free. Strata warns that Windows can then move GPU
+    memory to RAM, and in one 512K request a 19K-token prompt was read at 749 tok/s instead of about 4,500, with
+    124 tok/s of decoding. The extra gigabyte costs about 500 expert slots on the card (4,261 to about 3,750,
+    estimated);
   - `--kv int8`, Strata's default. It is not the Q4 cache the user ruled out;
-  - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at all three contexts;
+  - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at every context. The rest of
+    the context cache lives in pinned RAM: 1.3 GiB at 131K, 2.6 at 262K, 5.2 at 512K and 10.3 at 1M (`int8`);
   - `--ple-io direct`, added on 2026-12-04 at the user's request. It reads the engram table (10.7 GiB) from the SSD
     instead of RAM. Without it, Strata's residency policy loads the table into RAM when it fits, which the first
     262K run did: that process used about 40 GB of RAM. The speed cost of the direct reads is not measured.
@@ -69,13 +77,22 @@ Done on 2026-12-04:
   - each exits 0 with no notes;
   - each plan has `--mtp` and the expected context;
   - `--vision` appears only in the vision profiles.
+- Speeds from the user's sessions:
+  - On 262K, with the table on the SSD, new prompts of 11K to 22K tokens were read at 4,416 to 4,758 tok/s.
+  - Decoding ran at 150 to 240 tok/s, most often 180 to 220, and peaked at 271 tok/s on 512K (a 5,837-token answer
+    with 79 % of the drafts accepted).
+  - Decoding speed follows MTP acceptance and the length of the answer.
+  - The uncensored model loaded and generated at 166 to 195 tok/s.
+- The 1M profiles and `--vram-reserve-mib 1536` came later, also while a profile was running. They were checked only
+  as JSON and have not been started. Strata's release checked 1M with `UD-Q4_K_XL` only on 32 GB and 96 GB cards.
 - The 512K profiles and `--ple-io direct` came later, while a profile was running. To avoid touching it, their run
   configs were only checked as JSON, and the flag was found in the engine binary (`--ple-io direct|mmap|ram`); there
   is no `--plan` run for them.
 - First run of `start-text-262k.cmd` by the user, before `--ple-io direct`:
   - an 11,270-token prompt read at 4,709 tok/s, and 456 tokens generated at 155.8 tok/s;
   - MTP accepted 170 of 238 drafts, and the expert cache hit rate was 93.7 %;
-  - only 376 MiB of VRAM were left free. Strata suggests `--vram-reserve-mib 1216` if decoding slows down.
+  - only 376 MiB of VRAM were left free. Strata suggests `--vram-reserve-mib 1216` if decoding slows down; the
+    profiles now use 1536.
 
 Not done, at the user's request: no profile was started. Load, VRAM, speed, MTP acceptance, pictures and tool calls
 are not measured. Strata's own setup warns that this build wants about 22 GB of VRAM and 64 GB of RAM. On this
