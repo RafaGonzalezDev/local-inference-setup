@@ -10,7 +10,7 @@ resto del catálogo (desde el 2026-11-22).
 | Pesos de Flash-Next (GGUF) | `models/qwen3.8-flash-next-gsq-rco/IQ3_XXS/` |
 | Datos preparados de Flash-Next | `models/qwen3.8-flash-next-gsq-rco/strata-data/` (paquete `packs/iq3_xxs`, borrador `dflash2/`) |
 | Pesos de Inkling | `models/inkling-2-mini-gsq-rco-iq3_s/` (GGUF, `dflash2.safetensors`, `Inkling-2-Mini-Vision-v2.strata`; tokenizador en `strata-data/`) |
-| Pesos de Qwen4 (GGUF) | `models/qwen4-35b-a3b/` (shards de Unsloth, `mmproj-BF16.gguf`) y `models/qwen4-35b-a3b-uncensored/` (un solo GGUF de AtomicChat), los mismos que usan sus perfiles de llama.cpp |
+| Pesos de Qwen4 (GGUF) | `models/qwen4-35b-a3b/` (shards de Unsloth, `mmproj-BF16.gguf`) y `models/qwen4-35b-a3b-uncensored/` (un solo GGUF de AtomicChat), los de sus antiguos perfiles de llama.cpp, retirados el 2026-12-04 |
 | Datos preparados de Qwen4 | en cada carpeta de pesos: `trunk40.gguf` (la vista de 40 bloques sin el bloque MTP ni la tabla engram), `expert-profile-40x256.bin` y `strata-data/packs/<pack>` (con el tokenizador); el borrador `mtp-rt/` está solo en la de Unsloth y lo comparten ambos modelos |
 | Runtime | `runtimes/strata/0.2.23/` (Terminal 0.1.70; `strata-engine` y `strata-inkling` 0.1.70 CUDA 13), el de los lanzadores sin sufijo de Flash-Next e Inkling; `runtimes/strata/0.2.26/` (Terminal 0.1.74; `strata-q4-lite` 0.1.74 CUDA 13), solo para Qwen4; `runtimes/strata/0.2.22/` de respaldo para Flash-Next (Terminal y motor 0.1.69 CUDA 13) |
 | Lanzadores | `strata/scripts/models/<model-id>/start-<text\|vision>-<ctx>[-0.2.22].cmd` |
@@ -69,7 +69,7 @@ componente `strata-q4-lite`:
 ```powershell
 $root = 'D:\LLM\runtimes\strata\0.2.26'   # installed like 0.2.23 above, with the v0.2.26 feed
 
-# Qwen4 UD-Q4_K_XL (Unsloth): the shards are the llama.cpp model's; only mmproj-BF16.gguf is downloaded
+# Qwen4 UD-Q4_K_XL (Unsloth): both shards and mmproj-BF16.gguf (the shards were the former llama.cpp model's)
 .\scripts\setup\Download-Model.ps1 -Model qwen4-35b-a3b-strata -RootDirectory .\strata
 $m = 'D:\LLM\models\qwen4-35b-a3b'
 # 0.2.26 refuses its own MTP build step from the installer (its guard rejects `python -I`), so the drafter is built

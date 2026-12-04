@@ -2,7 +2,8 @@
 
 Unsloth's `UD-Q4_K_XL` GGUF of Qwen4-35B-A3B served by [Strata](../../../strata/README.md) 0.2.26 and its
 `strata-q4-lite` engine, the official GGUF build of that release. The weights are the ones the llama.cpp model
-[`qwen4-35b-a3b`](qwen4-35b-a3b.md) uses: Strata pins the same repository, revision and SHA-256.
+[`qwen4-35b-a3b`](qwen4-35b-a3b.md) used until its removal on 2026-12-04: Strata pins the same repository, revision
+and SHA-256.
 
 ## Source
 
@@ -10,7 +11,7 @@ Unsloth's `UD-Q4_K_XL` GGUF of Qwen4-35B-A3B served by [Strata](../../../strata/
   `85a51187d937d87d799be9a10fa30732ee31432c` (`GGUF_REVISION` in Strata's `strata_control/qwen4_family.py`).
 - Manifest: [qwen4-35b-a3b-strata.psd1](../../../strata/config/models/qwen4-35b-a3b-strata.psd1). Both shards and
   `mmproj-BF16.gguf` (902,822,144 bytes, `db3ccef7…a70e`), the projector Strata's picture reader takes. The F16
-  projector of the llama.cpp profiles is not used here.
+  projector of the former llama.cpp profiles was deleted with them.
 - Runtime: `runtimes/strata/0.2.26/` (Terminal 0.1.74, `strata-q4-lite` 0.1.74 for Windows and CUDA 13). It is kept
   apart from 0.2.23, which Flash-Next and Inkling still use.
 
@@ -67,6 +68,12 @@ there. The drafter was built by hand with the same three tools and arguments, an
 - **Reasoning.**
   - Default `effort: high`. A request's `reasoning_effort` takes `off`, `low`, `high` or `xhigh`.
   - The server maps `medium` to `high` and `none` to `off`.
+  - No thinking budget, here or in the clients (2026-12-04). Strata 0.2.26 applies a request's
+    `thinking_budget_tokens`, and the clients used to send 1,024 to 12,288 tokens; the model card asks for up to
+    262,144 tokens of reasoning and 131,072 of answer. Pi and OpenCode now send only the effort.
+  - Without a budget, Strata ends the thinking early enough to leave the answer a quarter of `max_tokens`. The
+    clients' output limits are therefore the real cap: 32,768 (131K), 65,536 (262K), 131,072 (512K) and 262,144 (1M),
+    the same in Pi, OpenCode and DSH. They are a proposal (about a quarter of the context), not values from the card.
 - **Pictures.** `strata-vision` reads `mmproj-BF16.gguf` on the CPU (8 threads, up to 300 tokens per picture). The
   release did not test pictures on NVIDIA.
 - **Generator.** [make-qwen4-profiles.py](../../../strata/scripts/make-qwen4-profiles.py) writes the profiles from

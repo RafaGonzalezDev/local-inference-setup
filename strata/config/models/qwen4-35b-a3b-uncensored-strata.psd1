@@ -2,7 +2,7 @@
     SchemaVersion = 2
     Id = 'qwen4-35b-a3b-uncensored-strata'
     DisplayName = 'Qwen4 35B A3B Uncensored Q4_K_M (AtomicChat GGUF on Strata, manual recipe)'
-    # The same file as the llama.cpp model qwen4-35b-a3b-uncensored. One GGUF that also holds the PLE table and the
+    # The file of the former llama.cpp model qwen4-35b-a3b-uncensored (removed 2026-12-04). One GGUF that also holds the PLE table and the
     # MTP block. Its vision profiles read mmproj-BF16.gguf from qwen4-35b-a3b-strata: the tensors of this publication's
     # F16 projector match Unsloth's F16 byte for byte (checked 2026-12-04).
     RelativeDirectory = '..\models\qwen4-35b-a3b-uncensored'

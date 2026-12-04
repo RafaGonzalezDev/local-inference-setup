@@ -47,7 +47,7 @@ $releases = @{
         Cuda = '13.5'
         CudartSha256 = 'c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba'
     }
-    # Nightly build after Qwen4 support (PR #33626, merged in b12969: qwen4 pre-tokenizer); used only by qwen4-35b-a3b.
+    # Nightly build after Qwen4 support (PR #33626, merged in b12969: qwen4 pre-tokenizer); used only by the Qwen4 launchers, retired on 2026-12-04.
     b12974 = @{
         Commit = '72a780e'
         Sha256 = 'e86ef731b078db3171dedf916c7927dfc77a59addac2ee51982bfcca80a01a70'

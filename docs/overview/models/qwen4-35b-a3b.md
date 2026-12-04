@@ -1,5 +1,10 @@
 # Qwen4 35B A3B
 
+> **Retirado el 2026-12-04** (decisión del usuario): Strata sirve los mismos pesos mucho más rápido (150-220 tok/s con
+> MTP frente a 68-70 tok/s aquí), ver [`qwen4-35b-a3b-strata`](qwen4-35b-a3b-strata.md). Se borraron el manifiesto,
+> los lanzadores, el proyector F16 y el runtime `b12974-cuda13.5`; los shards siguen en `models/qwen4-35b-a3b/` para
+> Strata. Ficha histórica ([changelog](../../changelog/2026-12-04-qwen4-llamacpp-removal.md)).
+
 - Publicador: `unsloth` (Hugging Face), cuantización Unsloth Dynamic de `Qwen/Qwen4-35B-A3B`
 - Repositorio: `unsloth/Qwen4-35B-A3B-GGUF`, revisión `85a51187d937d87d799be9a10fa30732ee31432c`
 - Licencia: `apache-2.0`.

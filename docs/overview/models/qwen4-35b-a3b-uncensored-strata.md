@@ -1,7 +1,7 @@
 # Qwen4 35B A3B Uncensored Q4_K_M on Strata (`qwen4-35b-a3b-uncensored-strata`)
 
 AtomicChat's abliterated `AD-Q4_K_M` GGUF of Qwen4-35B-A3B on Strata 0.2.26 (`strata-q4-lite`). It is the same file
-as the llama.cpp model [`qwen4-35b-a3b-uncensored`](qwen4-35b-a3b-uncensored.md). Strata's installer does not take
+the llama.cpp model [`qwen4-35b-a3b-uncensored`](qwen4-35b-a3b-uncensored.md) used until its removal on 2026-12-04. Strata's installer does not take
 it: it recognises only Unsloth's quants by name, and only `.strata` files as custom builds. So the file is prepared
 by hand with the recipe of Strata's `docs/QWEN4_35B.md`, the same one a community report ran with ggml-org's
 single-file `Q4_K_M` on an RTX 2080 Ti. The rest follows [`qwen4-35b-a3b-strata`](qwen4-35b-a3b-strata.md).

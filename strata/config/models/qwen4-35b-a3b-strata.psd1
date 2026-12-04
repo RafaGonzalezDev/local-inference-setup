@@ -2,8 +2,8 @@
     SchemaVersion = 2
     Id = 'qwen4-35b-a3b-strata'
     DisplayName = 'Qwen4 35B A3B UD-Q4_K_XL (Unsloth GGUF on Strata)'
-    # The same weights as the llama.cpp model qwen4-35b-a3b, at the revision Strata 0.2.26 pins (GGUF_REVISION in
-    # strata_control/qwen4_family.py); this sub-root only adds the BF16 projector its picture reader takes.
+    # The weights of the former llama.cpp model qwen4-35b-a3b (removed 2026-12-04), at the revision Strata 0.2.26 pins
+    # (GGUF_REVISION in strata_control/qwen4_family.py), plus the BF16 projector its picture reader takes.
     RelativeDirectory = '..\models\qwen4-35b-a3b'
     DeferredInference = $false
     Artifacts = @(

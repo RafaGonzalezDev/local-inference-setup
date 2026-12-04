@@ -1,5 +1,10 @@
 # Qwen4 35B A3B Uncensored
 
+> **Retirado el 2026-12-04** (decisión del usuario): Strata sirve el mismo GGUF mucho más rápido, ver
+> [`qwen4-35b-a3b-uncensored-strata`](qwen4-35b-a3b-uncensored-strata.md). Se borraron el manifiesto, los lanzadores,
+> el proyector F16 y el runtime `b12974-cuda13.5`; el GGUF sigue en `models/qwen4-35b-a3b-uncensored/` para Strata.
+> Ficha histórica ([changelog](../../changelog/2026-12-04-qwen4-llamacpp-removal.md)).
+
 - Publicador: `AtomicChat` (Hugging Face), versión sin censura (abliteration con un LoRA a escala 1,1 fusionado
   en BF16, cuantizado con imatrix) de `Qwen/Qwen4-35B-A3B`
 - Repositorio: `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF`, revisión `cce70fd80f96eb3a075aac42c2774dedfa3434c6`

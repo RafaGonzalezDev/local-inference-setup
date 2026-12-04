@@ -35,9 +35,9 @@ replaced `b11551-cuda13.4` on 2026-10-30, and `b11551` was removed that day
 `b11669-cuda13.4` (llama.cpp v0.7.0) was used on 2026-10-27 and removed on 2026-10-28
 because it performed worse for the user. `b11269-cuda13.4` was removed on 2026-10-22
 and `b11827-cuda13.4`, which `flint` used until its retirement, on 2026-10-26; all five
-can be reinstalled. The only exceptions are `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored`, which pin `b12974-cuda13.5`
-since 2026-12-04: `b12359` cannot load its `qwen4` pre-tokenizer
-([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b.md)).
+can be reinstalled. `b12974-cuda13.5`, which only the Qwen4 launchers pinned on 2026-12-04 because `b12359`
+cannot load the `qwen4` pre-tokenizer, was removed with them the same day and can also be reinstalled
+([changelog](docs/changelog/2026-12-04-qwen4-llamacpp-removal.md)).
 
 The LiquidAI LFM3 models (`lfm3-1.7b`, `lfm3-audio-2b`, `lfm3-omni-2b`) and the llama.cpp
 runtime built from source for them were retired on 2026-10-28
@@ -93,6 +93,8 @@ On 2026-12-04 `qwen4-35b-a3b` (the Unsloth `UD-Q4_K_XL` build of Qwen4-35B-A3B, 
 
 Also on 2026-12-04, Strata 0.2.26 (Terminal 0.1.74, with the new `strata-q4-lite` engine for Qwen4) was installed next to 0.2.23, and both Qwen4 GGUFs joined the `strata/` sub-root as `qwen4-35b-a3b-strata` and `qwen4-35b-a3b-uncensored-strata`, in text and vision profiles at 131K and 262K. They reuse the installed weights; the Unsloth build goes through Strata's own install and the uncensored file through the manual recipe of Strata's docs. Their vision profiles share Unsloth's BF16 projector, the only addition to the download. The profiles were not run, at the user's request ([changelog](docs/changelog/2026-12-04-strata-0.2.26-qwen4.md)). Later that day both models gained text and vision profiles at 512K, and every Qwen4 Strata profile now reads the engram table from the SSD instead of RAM ([changelog](docs/changelog/2026-12-04-strata-qwen4-512k-ple-ssd.md)). Profiles at the native 1M context followed, and every Qwen4 Strata profile now keeps 1536 MiB of VRAM free, after a slowdown with only 100 MiB left ([changelog](docs/changelog/2026-12-04-strata-qwen4-1m-vram-reserve.md)); the user then lowered that reserve to 1024 MiB ([changelog](docs/changelog/2026-12-04-strata-qwen4-vram-reserve-1024.md)).
 
+Later on 2026-12-04 the llama.cpp models `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored` were removed at the user's request, together with their F16 projectors and the `b12974-cuda13.5` runtime: Strata serves the same weights much faster, and the weights stay for it. The clients now send no thinking budget to the Qwen4 Strata profiles, and their output limits rose to about a quarter of each context ([changelog](docs/changelog/2026-12-04-qwen4-llamacpp-removal.md)).
+
 The publisher is the Hugging Face organization whose GGUF files are installed; each
 manifest pins the exact repository and revision.
 
@@ -115,8 +117,6 @@ manifest pins the exact repository and revision.
 | `gemma-4-12b-it-qat` | `unsloth` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-mtp-131k-1024`, `agentic-auto-mtp-262k-1024`, `agentic-auto-vision-131k-2048`, `agentic-auto-vision-262k-2048` | `gemma-4-12b-it-qat-131k`, `gemma-4-12b-it-qat-262k`, `gemma-4-12b-it-qat-mtp-131k`, `gemma-4-12b-it-qat-mtp-262k`, `gemma-4-12b-it-qat-vision-131k`, `gemma-4-12b-it-qat-vision-262k` |
 | `gemma-4-12b-uncensored-balanced` | `HauhauCS` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-mtp-131k-1024`, `agentic-auto-mtp-262k-1024`, `agentic-auto-vision-131k-2048`, `agentic-auto-vision-262k-2048` | `gemma-4-12b-uncensored-balanced-131k`, `gemma-4-12b-uncensored-balanced-262k`, `gemma-4-12b-uncensored-balanced-mtp-131k`, `gemma-4-12b-uncensored-balanced-mtp-262k`, `gemma-4-12b-uncensored-balanced-vision-131k`, `gemma-4-12b-uncensored-balanced-vision-262k` |
 | `gemma-4-e4b-it-qat` | `google` | `agentic-auto-131k-1024`, `agentic-auto-vision-131k-1024` | `gemma-4-e4b-it-qat-131k`, `gemma-4-e4b-it-qat-vision-131k` |
-| `qwen4-35b-a3b` | `unsloth` | `agentic-auto-131k-2048`, `agentic-auto-262k-2048`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `qwen4-35b-a3b-131k`, `qwen4-35b-a3b-262k`, `qwen4-35b-a3b-vision-131k`, `qwen4-35b-a3b-vision-262k` |
-| `qwen4-35b-a3b-uncensored` | `AtomicChat` | `agentic-auto-131k-2048`, `agentic-auto-262k-2048`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `qwen4-35b-a3b-uncensored-131k`, `qwen4-35b-a3b-uncensored-262k`, `qwen4-35b-a3b-uncensored-vision-131k`, `qwen4-35b-a3b-uncensored-vision-262k` |
 
 ## Repository Structure
 
@@ -146,9 +146,8 @@ manifest pins the exact repository and revision.
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup/Install-LlamaRuntime.ps1
 ```
 
-The default is `b12359`, the build every launcher except those of `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored`
-uses; `-Version b11981` reinstalls the previous pinned build if a rollback is needed, and `-Version b12974` installs
-the build of both Qwen4 models.
+The default is `b12359`, the build every launcher uses; `-Version b11981` reinstalls the previous pinned build if a
+rollback is needed, and `-Version b12974` the build the retired Qwen4 launchers used.
 
 2. Download a model:
 
