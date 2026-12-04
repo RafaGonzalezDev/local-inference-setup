@@ -1,5 +1,8 @@
 # Recursive Flint 40B A2.5B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `flint-UD-Q4_K_XL.gguf`
 - Repositorio: `unsloth/flint-GGUF` (cuantización de `RecursiveSI/flint`)
 - Revisión: `20468edfc38ab43d6914cc88b08cbecb05d0fc62` (sigue siendo la cabeza de `main` el 2026-10-30)

@@ -1,5 +1,8 @@
 # Ornith 1.5 9B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `Ornith-1.5-9B-Q4_K_M.gguf` y proyector `mmproj-Ornith-1.5-9B-BF16.gguf`
 - Repositorio: `ornith-ai/Ornith-1.5-9B-GGUF` (publicación oficial del autor)
 - Revisión: `abdd624b12ebf020b767fff532ff44fe552b28c3` (cabeza de `main` el 2026-11-16)

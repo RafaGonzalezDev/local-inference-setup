@@ -1,5 +1,8 @@
 # Nail Qwen3.6 35B A3B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Publicador: `peculiar-ragdoll` (Hugging Face), que también publica Occult Nail, Tiel Coder y Cyber Tiel
 - Modelo: `Nail-Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf`
 - Proyector: `mmproj-F16.gguf`

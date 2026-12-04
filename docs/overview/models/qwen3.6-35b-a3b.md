@@ -1,5 +1,8 @@
 # Qwen3.6 35B A3B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos, y sus
+> alias salieron de los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Publicador: `unsloth` (Hugging Face), cuantización Unsloth Dynamic de `Qwen/Qwen3.6-35B-A3B`
 - Modelo: `Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf`
 - Proyector: `mmproj-F16.gguf`

@@ -1,5 +1,8 @@
 # Nemotron 3.5 Lightning 30B A3B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Publicador: `AtomicChat` (Hugging Face), cuantización GGUF del modelo de NVIDIA
 - Modelo: `NVIDIA-Nemotron-3.5-Lightning-30B-A3B-AD-IQ4_NL.gguf`
 - Repositorio: `AtomicChat/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF`, revisión

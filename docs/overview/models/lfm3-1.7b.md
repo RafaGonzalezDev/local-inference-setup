@@ -1,5 +1,8 @@
 # LFM3 1.7B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `LFM3-1.7B-Q8_0.gguf`
 - Repositorio: `LiquidAI/LFM3-1.7B-GGUF`
 - Revisión: `bad5729bba61d076fff20d2548e62526665af215`

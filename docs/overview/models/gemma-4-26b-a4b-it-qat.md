@@ -1,5 +1,8 @@
 # Gemma 4 26B A4B IT QAT
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos, y sus
+> alias salieron de los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf` y proyector `mmproj-BF16.gguf`
 - Repositorio: `unsloth/gemma-4-26B-A4B-it-qat-GGUF` (QAT oficial de `google/gemma-4-26B-A4B-it`)
 - Revisión: `7b92b5b28818151e8669af2e45e88d6086f490dd` (cabeza de `main` el 2026-11-17)

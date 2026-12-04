@@ -1,5 +1,8 @@
 # LFM3 VL 2B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `LFM3-VL-2B-Q8_0.gguf` y proyector `mmproj-LFM3-VL-2B-Q8_0.gguf`
 - Repositorio: `LiquidAI/LFM3-VL-2B-GGUF`
 - Revisión: `b36554cfd35854b06429900131730cd80f092cdb` (la misma del 2026-10-29, que sigue siendo la

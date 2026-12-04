@@ -95,25 +95,13 @@ Also on 2026-12-04, Strata 0.2.26 (Terminal 0.1.74, with the new `strata-q4-lite
 
 Later on 2026-12-04 the llama.cpp models `qwen4-35b-a3b` and `qwen4-35b-a3b-uncensored` were removed at the user's request, together with their F16 projectors and the `b12974-cuda13.5` runtime: Strata serves the same weights much faster, and the weights stay for it. The clients now send no thinking budget to the Qwen4 Strata profiles, and their output limits rose to about a quarter of each context ([changelog](docs/changelog/2026-12-04-qwen4-llamacpp-removal.md)).
 
+The same night the user retired 14 more llama.cpp models with their launchers, manifests and weights (about 199 GB): `tiel-coder-35b-a3b`, `nail-qwen3.6-35b-a3b`, `occult-nail-1.0-35b-a3b`, `cyber-tiel-coder-35b-a3b`, `nemotron-3.5-lightning-30b-a3b`, `flint`, `apex-35b-v1.0`, the four LFM3 models, `qwen3.6-35b-a3b`, `ornith-1.5-9b` and `gemma-4-26b-a4b-it-qat`. The llama.cpp catalog keeps only the three Gemma 4 models below; `experimental/` lost its Occult-Nail launchers and `Start-Assistant` ([changelog](docs/changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 The publisher is the Hugging Face organization whose GGUF files are installed; each
 manifest pins the exact repository and revision.
 
 | Identifier | Publisher | Profiles | Profile aliases |
 | --- | --- | --- | --- |
-| `tiel-coder-35b-a3b` | `peculiar-ragdoll` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `tiel-coder-35b-a3b-131k`, `tiel-coder-35b-a3b-262k`, `tiel-coder-35b-a3b-vision-131k`, `tiel-coder-35b-a3b-vision-262k` |
-| `nail-qwen3.6-35b-a3b` | `peculiar-ragdoll` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `nail-qwen3.6-35b-a3b-131k`, `nail-qwen3.6-35b-a3b-262k`, `nail-qwen3.6-35b-a3b-vision-131k`, `nail-qwen3.6-35b-a3b-vision-262k` |
-| `occult-nail-1.0-35b-a3b` | `peculiar-ragdoll` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `occult-nail-1.0-35b-a3b-131k`, `occult-nail-1.0-35b-a3b-262k`, `occult-nail-1.0-35b-a3b-vision-131k`, `occult-nail-1.0-35b-a3b-vision-262k` |
-| `cyber-tiel-coder-35b-a3b` | `peculiar-ragdoll` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `cyber-tiel-coder-35b-a3b-131k`, `cyber-tiel-coder-35b-a3b-262k`, `cyber-tiel-coder-35b-a3b-vision-131k`, `cyber-tiel-coder-35b-a3b-vision-262k` |
-| `nemotron-3.5-lightning-30b-a3b` | `AtomicChat` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024` | `nemotron-3.5-lightning-30b-a3b-131k`, `nemotron-3.5-lightning-30b-a3b-262k` |
-| `flint` | `unsloth` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024` | `flint-131k`, `flint-262k` |
-| `apex-35b-v1.0` | `Apexintelligence-AI` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024` | `apex-35b-v1.0-131k`, `apex-35b-v1.0-262k` |
-| `gemma-4-26b-a4b-it-qat` | `unsloth` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `gemma-4-26b-a4b-it-qat-131k`, `gemma-4-26b-a4b-it-qat-262k`, `gemma-4-26b-a4b-it-qat-vision-131k`, `gemma-4-26b-a4b-it-qat-vision-262k` |
-| `lfm3-1.7b` | `LiquidAI` | `agentic-auto-262k-1024` | `lfm3-1.7b-262k` |
-| `lfm3-vl-2b` | `LiquidAI` | `agentic-auto-vision-128k-1024` | `lfm3-vl-2b-vision-128k` |
-| `lfm3-audio-2b` | `LiquidAI` | `agentic-auto-audio-32k-1024` | `lfm3-audio-2b-audio-32k` |
-| `lfm3-omni-2b` | `LiquidAI` | `agentic-auto-omni-32k-1024` | `lfm3-omni-2b-omni-32k` |
-| `qwen3.6-35b-a3b` | `unsloth` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `qwen3.6-35b-a3b-131k`, `qwen3.6-35b-a3b-262k`, `qwen3.6-35b-a3b-vision-131k`, `qwen3.6-35b-a3b-vision-262k` |
-| `ornith-1.5-9b` | `ornith-ai` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-vision-131k-1024`, `agentic-auto-vision-262k-1024` | `ornith-1.5-9b-131k`, `ornith-1.5-9b-262k`, `ornith-1.5-9b-vision-131k`, `ornith-1.5-9b-vision-262k` |
 | `gemma-4-12b-it-qat` | `unsloth` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-mtp-131k-1024`, `agentic-auto-mtp-262k-1024`, `agentic-auto-vision-131k-2048`, `agentic-auto-vision-262k-2048` | `gemma-4-12b-it-qat-131k`, `gemma-4-12b-it-qat-262k`, `gemma-4-12b-it-qat-mtp-131k`, `gemma-4-12b-it-qat-mtp-262k`, `gemma-4-12b-it-qat-vision-131k`, `gemma-4-12b-it-qat-vision-262k` |
 | `gemma-4-12b-uncensored-balanced` | `HauhauCS` | `agentic-auto-131k-1024`, `agentic-auto-262k-1024`, `agentic-auto-mtp-131k-1024`, `agentic-auto-mtp-262k-1024`, `agentic-auto-vision-131k-2048`, `agentic-auto-vision-262k-2048` | `gemma-4-12b-uncensored-balanced-131k`, `gemma-4-12b-uncensored-balanced-262k`, `gemma-4-12b-uncensored-balanced-mtp-131k`, `gemma-4-12b-uncensored-balanced-mtp-262k`, `gemma-4-12b-uncensored-balanced-vision-131k`, `gemma-4-12b-uncensored-balanced-vision-262k` |
 | `gemma-4-e4b-it-qat` | `google` | `agentic-auto-131k-1024`, `agentic-auto-vision-131k-1024` | `gemma-4-e4b-it-qat-131k`, `gemma-4-e4b-it-qat-vision-131k` |
@@ -152,13 +140,13 @@ rollback is needed, and `-Version b12974` the build the retired Qwen4 launchers 
 2. Download a model:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup/Download-Model.ps1 -Model nail-qwen3.6-35b-a3b
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup/Download-Model.ps1 -Model gemma-4-12b-it-qat
 ```
 
 3. Validate integrity:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-ModelIntegrity.ps1 -Model nail-qwen3.6-35b-a3b
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-ModelIntegrity.ps1 -Model gemma-4-12b-it-qat
 ```
 
 ## Launchers
@@ -166,18 +154,12 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-Mo
 The launchers are grouped by model (representative commands below):
 
 ```bat
-scripts\models\tiel-coder-35b-a3b\start-agentic-auto-131k-1024.cmd
-scripts\models\tiel-coder-35b-a3b\start-agentic-auto-vision-131k-1024.cmd
-scripts\models\nail-qwen3.6-35b-a3b\start-agentic-auto-131k-1024.cmd
-scripts\models\occult-nail-1.0-35b-a3b\start-agentic-auto-131k-1024.cmd
-scripts\models\cyber-tiel-coder-35b-a3b\start-agentic-auto-131k-1024.cmd
-scripts\models\nemotron-3.5-lightning-30b-a3b\start-agentic-auto-131k-1024.cmd
-scripts\models\flint\start-agentic-auto-131k-1024.cmd
-scripts\models\apex-35b-v1.0\start-agentic-auto-131k-1024.cmd
-scripts\models\lfm3-1.7b\start-agentic-auto-262k-1024.cmd
-scripts\models\lfm3-vl-2b\start-agentic-auto-vision-128k-1024.cmd
-scripts\models\lfm3-audio-2b\start-agentic-auto-audio-32k-1024.cmd
-scripts\models\lfm3-omni-2b\start-agentic-auto-omni-32k-1024.cmd
+scripts\models\gemma-4-12b-it-qat\start-agentic-auto-131k-1024.cmd
+scripts\models\gemma-4-12b-it-qat\start-agentic-auto-mtp-131k-1024.cmd
+scripts\models\gemma-4-12b-it-qat\start-agentic-auto-vision-131k-2048.cmd
+scripts\models\gemma-4-12b-uncensored-balanced\start-agentic-auto-131k-1024.cmd
+scripts\models\gemma-4-e4b-it-qat\start-agentic-auto-131k-1024.cmd
+scripts\models\gemma-4-e4b-it-qat\start-agentic-auto-vision-131k-1024.cmd
 ```
 
 Each `.cmd` contains the runtime path, model path, and all effective parameters for its profile. The launchers materialize `--gpu-layers auto`, `--fit on` and `--fit-target 1024` —`2048` in the vision profiles, because `--fit` does not account for the projector— and declare the context explicitly, since `--fit` only adjusts unset arguments. They omit `--n-cpu-moe`: `--fit` places the weights with a per-layer `-ot` override instead of that lever. To customize context, port, sampling, or other values, edit the corresponding launcher directly. The scripts do not accept hidden additional arguments.
@@ -215,13 +197,13 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-Ll
 Verify model hashes:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-ModelIntegrity.ps1 -Model nail-qwen3.6-35b-a3b
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-ModelIntegrity.ps1 -Model gemma-4-12b-it-qat
 ```
 
 Run a brief functional test:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-Llm.ps1 -Model nail-qwen3.6-35b-a3b -Profile agentic-auto-vision-131k-1024
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/common/Test-Llm.ps1 -Model gemma-4-12b-it-qat -Profile agentic-auto-vision-131k-2048
 ```
 
 Functional tests control and close only the process tree they initiate.

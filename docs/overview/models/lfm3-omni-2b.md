@@ -1,5 +1,8 @@
 # LFM3 Omni 2B
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `LFM3-Omni-2B-Q8_0.gguf` y proyector `mmproj-LFM3-Omni-2B-Q8_0.gguf`
 - Repositorio: `LiquidAI/LFM3-Omni-2B-GGUF`
 - Revisión: `3d29af2ad166f8299c2d820937e47dc0add20ffc` (cabeza de `main` el 2026-11-01)

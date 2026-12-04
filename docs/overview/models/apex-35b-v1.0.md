@@ -1,5 +1,8 @@
 # Apex 35B V1.0
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos; ya no estaba
+> registrado en los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+
 - Modelo: `Apex-35B-V1.0-Q4_K_S.gguf`
 - Repositorio: `Apexintelligence-AI/Apex-35B-V1.0-GGUF` (cuantización oficial de
   `Apexintelligence-AI/Apex-35B-V1.0`, que parte de `Qwen/Qwen3.6-35B-A3B`)
