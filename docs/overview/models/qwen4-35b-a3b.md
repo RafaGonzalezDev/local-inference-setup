@@ -27,8 +27,13 @@ instaló el borrador `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` ni otras tablas de `engra
 
 | Lanzador | Contexto | Batch/UBatch | Visión | Alias de perfil |
 | --- | ---: | ---: | :---: | --- |
+| `start-agentic-auto-131k-2048.cmd` | 131.072 | 2048/2048 | no | `qwen4-35b-a3b-131k` |
 | `start-agentic-auto-262k-2048.cmd` | 262.144 | 2048/2048 | no | `qwen4-35b-a3b-262k` |
+| `start-agentic-auto-vision-131k-1024.cmd` | 131.072 | 1024/1024 | sí | `qwen4-35b-a3b-vision-131k` |
 | `start-agentic-auto-vision-262k-1024.cmd` | 262.144 | 1024/1024 | sí | `qwen4-35b-a3b-vision-262k` |
+
+Los perfiles de 131K (2026-12-04) copian los de 262K salvo contexto y alias; no se han arrancado. Batch y caché
+se heredan de la medición a 262K: con menos KV en la GPU, a 131K podría convenir otra caché o batch 2048 en visión.
 
 Base habitual del catálogo: `--gpu-layers auto --fit on`, `--fit-target 1024` (2048 en visión), caché KV
 `q8_0`, `--cache-ram 8192`, 6 hilos, `--reasoning auto` e `--image-min-tokens 2048` (heredado de Qwen3.6,
@@ -66,7 +71,7 @@ Detalle en `logs/validation/qwen4-35b-a3b-20261204/RESULTS.md`.
 
 ## Límites y no verificado
 
-- No se probó un prompt de más de 208K tokens ni varias imágenes por petición. La caché de expertos baja la lectura del prompt en visión (899 frente a 1.363 t/s a 208K).
+- Perfiles de 131K sin arrancar ni calibrar. ni varias imágenes por petición. La caché de expertos baja la lectura del prompt en visión (899 frente a 1.363 t/s a 208K).
 - Sin comparación de calidad con Qwen3.6 ni con otras cuantizaciones o tablas engram.
 - DSH, Pi y OpenCode no pueden enviar `reasoning_effort: "medium"` a este modelo (ver el changelog).
 - Los perfiles escuchan en `0.0.0.0:8080` sin autenticación: solo red privada de confianza y un perfil a la vez.
