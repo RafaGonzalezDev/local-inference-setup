@@ -10,10 +10,12 @@ resto del catálogo (desde el 2026-11-22).
 | Pesos de Flash-Next (GGUF) | `models/qwen3.8-flash-next-gsq-rco/IQ3_XXS/` |
 | Datos preparados de Flash-Next | `models/qwen3.8-flash-next-gsq-rco/strata-data/` (paquete `packs/iq3_xxs`, borrador `dflash2/`) |
 | Pesos de Inkling | `models/inkling-2-mini-gsq-rco-iq3_s/` (GGUF, `dflash2.safetensors`, `Inkling-2-Mini-Vision-v2.strata`; tokenizador en `strata-data/`) |
-| Runtime | `runtimes/strata/0.2.23/` (Terminal 0.1.70; `strata-engine` y `strata-inkling` 0.1.70 CUDA 13), el de los lanzadores sin sufijo; `runtimes/strata/0.2.22/` de respaldo para Flash-Next (Terminal y motor 0.1.69 CUDA 13) |
+| Pesos de Qwen4 (GGUF) | `models/qwen4-35b-a3b/` (shards de Unsloth, `mmproj-BF16.gguf`) y `models/qwen4-35b-a3b-uncensored/` (un solo GGUF de AtomicChat), los mismos que usan sus perfiles de llama.cpp |
+| Datos preparados de Qwen4 | en cada carpeta de pesos: `trunk40.gguf` (la vista de 40 bloques sin el bloque MTP ni la tabla engram), `expert-profile-40x256.bin` y `strata-data/packs/<pack>` (con el tokenizador); el borrador `mtp-rt/` está solo en la de Unsloth y lo comparten ambos modelos |
+| Runtime | `runtimes/strata/0.2.23/` (Terminal 0.1.70; `strata-engine` y `strata-inkling` 0.1.70 CUDA 13), el de los lanzadores sin sufijo de Flash-Next e Inkling; `runtimes/strata/0.2.26/` (Terminal 0.1.74; `strata-q4-lite` 0.1.74 CUDA 13), solo para Qwen4; `runtimes/strata/0.2.22/` de respaldo para Flash-Next (Terminal y motor 0.1.69 CUDA 13) |
 | Lanzadores | `strata/scripts/models/<model-id>/start-<text\|vision>-<ctx>[-0.2.22].cmd` |
 | Configuración del motor | `strata/scripts/models/<model-id>/<text\|vision>-<ctx>[-0.2.22].json` |
-| Fichas | [qwen3.8-flash-next-gsq-rco](../docs/overview/models/qwen3.8-flash-next-gsq-rco.md), [inkling-2-mini-gsq-rco-iq3_s](../docs/overview/models/inkling-2-mini-gsq-rco-iq3_s.md) |
+| Fichas | [qwen3.8-flash-next-gsq-rco](../docs/overview/models/qwen3.8-flash-next-gsq-rco.md), [inkling-2-mini-gsq-rco-iq3_s](../docs/overview/models/inkling-2-mini-gsq-rco-iq3_s.md), [qwen4-35b-a3b-strata](../docs/overview/models/qwen4-35b-a3b-strata.md), [qwen4-35b-a3b-uncensored-strata](../docs/overview/models/qwen4-35b-a3b-uncensored-strata.md) |
 
 Se probaron y retiraron el Coder de ISTA-DASLab (ver su
 [ficha](../docs/overview/models/qwen3.8-flash-next-gsq-rco-coder.md)) e Inkling 2 Mini en SQ-15 con 0.2.19 y en el
@@ -60,7 +62,36 @@ $m = 'D:\LLM\models\inkling-2-mini-gsq-rco-iq3_s'
 .\scripts\common\Test-ModelIntegrity.ps1 -RootDirectory .\strata
 ```
 
-`strata.cmd` (en `runtimes/strata/0.2.23/`, sin versionar):
+Qwen4 usa su propio runtime, `runtimes/strata/0.2.26/`, instalado igual que el anterior: `install.ps1` de la release
+v0.2.26 (idéntico al de 0.2.23) y `strata.cmd` apuntando a `terminal\0.1.74`. La instalación del modelo trae el
+componente `strata-q4-lite`:
+
+```powershell
+$root = 'D:\LLM\runtimes\strata\0.2.26'   # installed like 0.2.23 above, with the v0.2.26 feed
+
+# Qwen4 UD-Q4_K_XL (Unsloth): the shards are the llama.cpp model's; only mmproj-BF16.gguf is downloaded
+.\scripts\setup\Download-Model.ps1 -Model qwen4-35b-a3b-strata -RootDirectory .\strata
+$m = 'D:\LLM\models\qwen4-35b-a3b'
+# 0.2.26 refuses its own MTP build step from the installer (its guard rejects `python -I`), so the drafter is built
+# first by hand with the same tools and arguments; `strata install` then finds mtp-rt\dense.bin and skips the step.
+$t = "$root\appdata\Local\Strata\terminal\0.1.74"; $py = "$t\python\python.exe"
+$repo = 'https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/849378c8db0d4537b7c6731738147378729d8920/'
+& $py -I -B "$t\tools\mtp_fetch.py" fetch --out "$m\mtp-bf16" --repo $repo
+& $py -I -B "$t\tools\mtp_pack.py" --src "$m\mtp-bf16" --experts q8_0 --out "$m\mtp-bf16\mtp-q8_0.gguf"
+& $py -I -B "$t\tools\mtp_rt.py" --gguf "$m\mtp-bf16\mtp-q8_0.gguf" --out "$m\mtp-rt"
+Remove-Item "$m\mtp-bf16" -Recurse   # temporary, as the installer does
+& "$root\strata.cmd" install --family qwen4-35b-a3b --model UD-Q4_K_XL --gguf-dir $m --data-dir "$m\strata-data" `
+  --context 131072 --vision yes --host 0.0.0.0 --port 8080 --no-browser --yes --no-start
+
+# Qwen4 Uncensored Q4_K_M (AtomicChat): the installer takes only Unsloth's files, so the recipe of
+# docs/QWEN4_35B.md is run by hand; the expert profile is the uniform one the install above wrote.
+$u = 'D:\LLM\models\qwen4-35b-a3b-uncensored'
+& $py -I -B "$t\tools\qwen4_split_gguf.py" --gguf "$u\Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf" --out "$u\trunk40.gguf"
+& $py -I -B "$t\tools\iq_pack.py" --gguf "$u\trunk40.gguf" --out "$u\strata-data\packs\qwen4-35b-a3b-uncensored-q4_k_m" --compat-bf16
+Copy-Item "$m\expert-profile-40x256.bin" "$u\expert-profile-40x256.bin"
+```
+
+`strata.cmd` (en `runtimes/strata/0.2.23/` y `0.2.26/`, sin versionar; cambia solo la versión del Terminal):
 
 ```bat
 @echo off
@@ -83,13 +114,23 @@ copias de `install\strata-inkling-2-mini-gsq-rco-iq3_s.json`, escrito por `strat
 elección de visión, con `model_name` y `log` cambiados y `"drafting": "dflash2"` (ver la ficha). El servidor lee
 `args`, no `args_written`: un cambio de contexto va en ambos, junto con `model_name` y `log`.
 
+Los JSON de Qwen4 los genera [make-qwen4-profiles.py](scripts/make-qwen4-profiles.py) a partir de
+`install\strata-qwen4-35b-a3b-ud-q4_k_xl.json`: cambian el contexto, la visión, `log` y `aliases`, y los del
+uncensored, además, el pack, la vista y la tabla engram (`--ple-gguf` apunta al propio GGUF). Su `model_name` sigue
+siendo `qwen4-35b-a3b-ud-q4_k_xl` en los ocho: el servidor deduce de él la build y, con otro nombre, apaga el MTP y la
+visión. Por eso el alias de cada perfil para los clientes va en `aliases`, no en `model_name`; `/v1/models` lista ambos.
+
 ## Uso
 
 ```powershell
 .\strata\scripts\models\qwen3.8-flash-next-gsq-rco\start-text-131k.cmd
 .\strata\scripts\models\inkling-2-mini-gsq-rco-iq3_s\start-text-262k.cmd
 .\strata\scripts\models\inkling-2-mini-gsq-rco-iq3_s\start-vision-262k.cmd
+.\strata\scripts\models\qwen4-35b-a3b-strata\start-text-131k.cmd
+.\strata\scripts\models\qwen4-35b-a3b-uncensored-strata\start-vision-262k.cmd
 ```
+
+Cada modelo de Qwen4 tiene `start-text-131k`, `start-text-262k`, `start-vision-131k` y `start-vision-262k`.
 
 Para volver a 0.2.22 con Flash-Next, detén el servidor y usa `start-text-131k-0.2.22.cmd`,
 `start-text-200k-0.2.22.cmd` o `start-text-262k-0.2.22.cmd` en la misma carpeta. Conservan los alias y el puerto;
@@ -106,3 +147,5 @@ servidor va a `logs/strata/`. Para comprobar la configuración sin cargar el mod
 
 Con Inkling, `--plan` no consulta el motor: muestra `--draft dflash2` sin `--draft-beam 1 --draft-adapt` y avisa de
 que el motor «no lee imágenes». Al arrancar, el servidor pregunta con `--info` (`images=1 spec_opts=1`) y pasa ambos.
+Los perfiles de Qwen4 se comprueban con `runtimes\strata\0.2.26\strata.cmd`; su plan muestra ya `--mtp`, `--spec 3` y,
+en los de visión, `--vision`.

@@ -91,6 +91,8 @@ On 2026-11-28 Strata moved to 0.2.23: the Qwen3.8 Flash Next launchers without a
 
 On 2026-12-04 `qwen4-35b-a3b` (the Unsloth `UD-Q4_K_XL` build of Qwen4-35B-A3B, with an F16 projector) joined in text and vision profiles at 262K, on its own runtime `b12974-cuda13.5`. Its GGUF is split in two: the second file holds only the n-gram (engram) table, which the launchers name with `--shard` and `--fit` keeps in system RAM. 1M profiles were measured and dropped at the user's request ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b.md)). The same day both profiles gained `--moe-cache-mib 4096`, a GPU cache for the most used CPU experts, and the text profile moved to batch 2048 ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-moe-cache.md)). Text and vision profiles at 131K followed, not yet run ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-131k.md)). `qwen4-35b-a3b-uncensored` (AtomicChat's abliterated `AD-Q4_K_M`, a single file with the engram table) joined the same day with the same four profiles and settings; its profiles were not run, at the user's request ([changelog](docs/changelog/2026-12-04-qwen4-35b-a3b-uncensored.md)).
 
+Also on 2026-12-04, Strata 0.2.26 (Terminal 0.1.74, with the new `strata-q4-lite` engine for Qwen4) was installed next to 0.2.23, and both Qwen4 GGUFs joined the `strata/` sub-root as `qwen4-35b-a3b-strata` and `qwen4-35b-a3b-uncensored-strata`, in text and vision profiles at 131K and 262K. They reuse the installed weights; the Unsloth build goes through Strata's own install and the uncensored file through the manual recipe of Strata's docs. Their vision profiles share Unsloth's BF16 projector, the only addition to the download. The profiles were not run, at the user's request ([changelog](docs/changelog/2026-12-04-strata-0.2.26-qwen4.md)).
+
 The publisher is the Hugging Face organization whose GGUF files are installed; each
 manifest pins the exact repository and revision.
 
@@ -131,7 +133,7 @@ manifest pins the exact repository and revision.
 │   ├── overview/                 # General documentation and model cards
 │   └── changelog/                # Change history
 ├── experimental/                 # Separate root outside the catalog (see its README)
-├── strata/                       # Qwen3.8 Flash Next and Inkling 2 Mini on Strata, outside the llama.cpp catalog but registered in the clients (see its README)
+├── strata/                       # Qwen3.8 Flash Next, Inkling 2 Mini and Qwen4 on Strata, outside the llama.cpp catalog but registered in the clients (see its README)
 ├── basalt/                       # Inkling 2 Mini on Basalt, outside the llama.cpp catalog but registered in the clients (see its README)
 ├── speech/                       # Speech models on NeMo-Speech.cpp, outside the catalog and its clients (see its README)
 ```
@@ -232,7 +234,7 @@ Functional tests control and close only the process tree they initiate.
 - [How to add a model](docs/overview/adding-a-model.md)
 - [Model cards](docs/overview/models)
 - [Speech transcription (Nemotron 3.5 Transcribe, port 8090)](speech/README.md)
-- [Qwen3.8 Flash Next and Inkling 2 Mini on Strata (port 8080)](strata/README.md)
+- [Qwen3.8 Flash Next, Inkling 2 Mini and Qwen4 on Strata (port 8080)](strata/README.md)
 - [Inkling 2 Mini on Basalt (port 8080)](basalt/README.md)
 - [Self-contained launcher ADR](docs/adr/ADR-0001-self-contained-model-launchers.md)
 - [Architecture change](docs/changelog/2026-08-07-self-contained-launchers.md)

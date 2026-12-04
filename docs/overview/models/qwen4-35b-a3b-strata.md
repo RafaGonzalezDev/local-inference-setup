@@ -1,0 +1,70 @@
+# Qwen4 35B A3B UD-Q4_K_XL on Strata (`qwen4-35b-a3b-strata`)
+
+Unsloth's `UD-Q4_K_XL` GGUF of Qwen4-35B-A3B served by [Strata](../../../strata/README.md) 0.2.26 and its
+`strata-q4-lite` engine, the official GGUF build of that release. The weights are the ones the llama.cpp model
+[`qwen4-35b-a3b`](qwen4-35b-a3b.md) uses: Strata pins the same repository, revision and SHA-256.
+
+## Source
+
+- Repository: [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), revision
+  `85a51187d937d87d799be9a10fa30732ee31432c` (`GGUF_REVISION` in Strata's `strata_control/qwen4_family.py`).
+- Manifest: [qwen4-35b-a3b-strata.psd1](../../../strata/config/models/qwen4-35b-a3b-strata.psd1). Both shards and
+  `mmproj-BF16.gguf` (902,822,144 bytes, `db3ccef7…a70e`), the projector Strata's picture reader takes. The F16
+  projector of the llama.cpp profiles is not used here.
+- Runtime: `runtimes/strata/0.2.26/` (Terminal 0.1.74, `strata-q4-lite` 0.1.74 for Windows and CUDA 13). It is kept
+  apart from 0.2.23, which Flash-Next and Inkling still use.
+
+## Prepared files
+
+`strata install` writes these next to the weights in `models/qwen4-35b-a3b/`:
+
+- `trunk40.gguf` (24.1 GB): the 40 trunk layers, without the MTP block and the engram table, with llama.cpp's fused
+  tensors split.
+- `strata-data/packs/qwen4-35b-a3b-ud-q4_k_xl/`: the engine's pack and the tokenizer.
+- `expert-profile-40x256.bin`: the uniform expert profile.
+- `mtp-rt/` (923 MiB): the MTP drafter, built from the `mtp.*` tensors of `Qwen/Qwen4-35B-A3B` at revision
+  `849378c8`.
+
+In 0.2.26 the installer refuses its own drafter step (`the desktop app's installer only runs its bundled preparation
+tools; ... python.exe -I`). Its guard expects the tool path as the second argument, and the MTP chain passes `-I`
+there. The drafter was built by hand with the same three tools and arguments, and `strata install` was then run again
+(see the [Strata README](../../../strata/README.md#instalación)).
+
+## Profiles
+
+| Launcher | Alias (`aliases`) | Context | Pictures |
+| --- | --- | --- | --- |
+| `start-text-131k.cmd` | `qwen4-35b-a3b-strata-131k` | 131072 | no |
+| `start-text-262k.cmd` | `qwen4-35b-a3b-strata-262k` | 262144 | no |
+| `start-vision-131k.cmd` | `qwen4-35b-a3b-strata-vision-131k` | 131072 | yes, on the CPU |
+| `start-vision-262k.cmd` | `qwen4-35b-a3b-strata-vision-262k` | 262144 | yes, on the CPU |
+
+- **Engine flags.** These are the ones `strata install` wrote:
+  - `--expert-cache auto --prefill 4096 --vram-reserve-mib 512`;
+  - `--kv int8`, Strata's default. It is not the Q4 cache the user ruled out;
+  - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at both contexts.
+- **MTP.** At start the server adds the drafter: `--mtp mtp-rt --spec 3 --spec-min-p 0.5` (`qwen4_mtp_mode: auto`).
+- **`model_name`.** It is `qwen4-35b-a3b-ud-q4_k_xl` in every profile. The server reads the build from it, and with
+  any other name it turns MTP and pictures off (checked with `--plan`). The profile's own name goes in `aliases`,
+  which `/v1/models` lists and which requests are answered under.
+- **Reasoning.**
+  - Default `effort: high`. A request's `reasoning_effort` takes `off`, `low`, `high` or `xhigh`.
+  - The server maps `medium` to `high` and `none` to `off`.
+- **Pictures.** `strata-vision` reads `mmproj-BF16.gguf` on the CPU (8 threads, up to 300 tokens per picture). The
+  release did not test pictures on NVIDIA.
+- **Generator.** [make-qwen4-profiles.py](../../../strata/scripts/make-qwen4-profiles.py) writes the profiles from
+  the run config of `strata install`.
+
+## Validation
+
+Done on 2026-12-04:
+
+- `Test-ModelIntegrity.ps1 -RootDirectory .\strata`: 3 of 3 artifacts pass.
+- `strata serve --plan` on the four profiles, without loading the model:
+  - each exits 0 with no notes;
+  - each plan has `--mtp` and the expected context;
+  - `--vision` appears only in the vision profiles.
+
+Not done, at the user's request: no profile was started. Load, VRAM, speed, MTP acceptance, pictures and tool calls
+are not measured. Strata's own setup warns that this build wants about 22 GB of VRAM and 64 GB of RAM. On this
+16 GB card part of the experts are read from RAM.
