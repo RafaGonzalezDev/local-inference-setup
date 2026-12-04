@@ -45,11 +45,15 @@ there. The drafter was built by hand with the same three tools and arguments, an
 
 - **Engine flags.** These are the ones `strata install` wrote:
   - `--expert-cache auto --prefill 4096`;
-  - `--vram-reserve-mib 1536` instead of Strata's 512 (2026-12-04), the same as the Flash-Next profiles. The expert
-    cache fills the card, so the desktop could leave only 100 MiB free. Strata warns that Windows can then move GPU
-    memory to RAM, and in one 512K request a 19K-token prompt was read at 749 tok/s instead of about 4,500, with
-    124 tok/s of decoding. The extra gigabyte costs about 500 expert slots on the card (4,261 to about 3,750,
-    estimated);
+  - `--vram-reserve-mib 1024` instead of Strata's 512 (2026-12-04).
+    - **Why.** The expert cache fills the card, so the desktop could leave only 100 MiB free. Strata warns that
+      Windows can then move GPU memory to RAM, and in one 512K request a 19K-token prompt was read at 749 tok/s
+      instead of about 4,500, with 124 tok/s of decoding.
+    - **History.** The profiles used 1536 for a few minutes, as Flash-Next does. The user then chose 1024, below the
+      1216 that Strata suggests.
+    - **Margin.** With 512, 554 to 680 MiB were free after loading, and the desktop later took up to about 560 MiB
+      more. So 1024 leaves little room above the 1 GiB below which Windows can move memory.
+    - **Cost.** About 250 fewer expert slots on the card than with 512 (estimated);
   - `--kv int8`, Strata's default. It is not the Q4 cache the user ruled out;
   - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at every context. The rest of
     the context cache lives in pinned RAM: 1.3 GiB at 131K, 2.6 at 262K, 5.2 at 512K and 10.3 at 1M (`int8`);
@@ -83,7 +87,7 @@ Done on 2026-12-04:
     with 79 % of the drafts accepted).
   - Decoding speed follows MTP acceptance and the length of the answer.
   - The uncensored model loaded and generated at 166 to 195 tok/s.
-- The 1M profiles and `--vram-reserve-mib 1536` came later, also while a profile was running. They were checked only
+- The 1M profiles and the larger VRAM reserve (1536, then 1024) came later, also while a profile was running. They were checked only
   as JSON and have not been started. Strata's release checked 1M with `UD-Q4_K_XL` only on 32 GB and 96 GB cards.
 - The 512K profiles and `--ple-io direct` came later, while a profile was running. To avoid touching it, their run
   configs were only checked as JSON, and the flag was found in the engine binary (`--ple-io direct|mmap|ram`); there
@@ -92,7 +96,7 @@ Done on 2026-12-04:
   - an 11,270-token prompt read at 4,709 tok/s, and 456 tokens generated at 155.8 tok/s;
   - MTP accepted 170 of 238 drafts, and the expert cache hit rate was 93.7 %;
   - only 376 MiB of VRAM were left free. Strata suggests `--vram-reserve-mib 1216` if decoding slows down; the
-    profiles now use 1536.
+    profiles now use 1024.
 
 Not done, at the user's request: no profile was started. Load, VRAM, speed, MTP acceptance, pictures and tool calls
 are not measured. Strata's own setup warns that this build wants about 22 GB of VRAM and 64 GB of RAM. On this

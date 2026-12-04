@@ -71,9 +71,9 @@ def engine_args(m, ctx, vision):
     # residency policy loads its 10.7 GiB into RAM when it fits.
     args = ["--pack", str(m["pack"]), "--native", trunk, "--native-dense-gguf", trunk, "--ple-gguf", str(m["ple"]), "--ple-io", "direct",
             "--expert-profile", str(m["dir"] / "expert-profile-40x256.bin"), "--expert-cache", "auto", "--prefill", "4096",
-            # 1536 instead of Strata's 512: with 100 MiB left free, Windows moved GPU memory to RAM and a 19K-token prompt
-            # was read at 749 tok/s instead of about 4,500 (2026-12-04); the Flash-Next profiles use 1536 for the same reason.
-            "--vram-reserve-mib", "1536", "--kv", "int8"]
+            # 1024 instead of Strata's 512 (user's choice, 2026-12-04): with 100 MiB left free, Windows moved GPU memory to
+            # RAM and a 19K-token prompt was read at 749 tok/s instead of about 4,500. Strata itself suggests at least 1216.
+            "--vram-reserve-mib", "1024", "--kv", "int8"]
     if vision:
         args.append("--vision")
     # --kv-resident 32768: qwen4_family.kv_resident_args(15.9 GB VRAM, 62 GB RAM, ctx, kv=int8) gives 32768 at 131K, 262K, 512K and 1M.

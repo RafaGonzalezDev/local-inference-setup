@@ -132,8 +132,9 @@ visión. Por eso el alias de cada perfil para los clientes va en `aliases`, no e
 
 Cada modelo de Qwen4 tiene `start-text-131k`, `-262k`, `-512k` y `-1m`, y `start-vision-131k`, `-262k`, `-512k` y
 `-1m`. Todos leen la tabla engram desde el SSD (`--ple-io direct`); sin ese flag, Strata la carga en RAM si cabe
-(10,7 GiB). Todos reservan además `--vram-reserve-mib 1536`, como los de Flash-Next, en lugar de los 512 de Strata:
-con 100 MiB libres, Windows pasó memoria de la GPU a la RAM y la lectura del prompt cayó de unos 4.500 a 749 tok/s.
+(10,7 GiB). Todos reservan además `--vram-reserve-mib 1024` (decisión del usuario; Strata sugiere 1216 y Flash-Next
+usa 1536) en lugar de los 512 de Strata: con 100 MiB libres, Windows pasó memoria de la GPU a la RAM y la lectura del
+prompt cayó de unos 4.500 a 749 tok/s.
 
 Para volver a 0.2.22 con Flash-Next, detén el servidor y usa `start-text-131k-0.2.22.cmd`,
 `start-text-200k-0.2.22.cmd` o `start-text-262k-0.2.22.cmd` en la misma carpeta. Conservan los alias y el puerto;

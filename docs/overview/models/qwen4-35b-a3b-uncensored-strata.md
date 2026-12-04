@@ -49,7 +49,7 @@ the abliterated weights is not measured.
 | `start-text-1m.cmd` | `qwen4-35b-a3b-uncensored-strata-1m` | 1048576 (native) | no |
 | `start-vision-1m.cmd` | `qwen4-35b-a3b-uncensored-strata-vision-1m` | 1048576 (native) | yes, on the CPU |
 
-- **Engine flags and reasoning.** Same as the Unsloth profiles, including `--vram-reserve-mib 1536` and
+- **Engine flags and reasoning.** Same as the Unsloth profiles, including `--vram-reserve-mib 1024` and
   `--ple-io direct`. Here the table read
   from the SSD is the Q5_0 one inside the single GGUF.
 - **`model_name`.** It is also `qwen4-35b-a3b-ud-q4_k_xl`, which the server needs to enable MTP and pictures. The
