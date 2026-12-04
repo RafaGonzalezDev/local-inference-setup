@@ -31,6 +31,15 @@ sigue validando `--shard`.
 **Dónde**: `config/`, `scripts/setup/Install-LlamaRuntime.ps1`, `README.md`, `AGENTS.md`, `handoff.md`,
 `strata/README.md`, los manifiestos de `strata/config/models/` y las fichas de Qwen4.
 
+## Corrección en DSH (2026-12-05)
+
+Strata seguía mostrando `thinking: N of budget 12288` con peticiones de DSH. DSH declaraba
+`thinkingTokenBudgetField: thinking_budget_tokens` en el `compat` de todo el proveedor `llama-cpp`, y `dsh-llm-pi-ai`
+(`resolveModelCompat`) hace que cada modelo herede esos campos uno a uno, sin poder anularlos; `thinkingBudgets` solo existe
+a nivel de proveedor. El campo pasa del proveedor a las 14 entradas de Gemma 4, como en Pi y OpenCode. Así ni Qwen4 en
+Strata ni Qwen3.8 Flash Next reciben presupuesto desde DSH. Copia previa:
+`cordis.patch.yml.bak-20261205-000835-qwen4-strata-no-budget` (DSH global). DSH tiene que reiniciarse para aplicarlo.
+
 ## Validación
 
 - `Test-Llm.ps1 -ConfigurationOnly -RequireInstalledFiles`: 52 de 52 perfiles de llama.cpp.
