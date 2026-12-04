@@ -27,12 +27,19 @@ instaló el borrador `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` ni otras tablas de `engra
 
 | Lanzador | Contexto | Batch/UBatch | Visión | Alias de perfil |
 | --- | ---: | ---: | :---: | --- |
-| `start-agentic-auto-262k-1024.cmd` | 262.144 | 1024/1024 | no | `qwen4-35b-a3b-262k` |
+| `start-agentic-auto-262k-2048.cmd` | 262.144 | 2048/2048 | no | `qwen4-35b-a3b-262k` |
 | `start-agentic-auto-vision-262k-1024.cmd` | 262.144 | 1024/1024 | sí | `qwen4-35b-a3b-vision-262k` |
 
 Base habitual del catálogo: `--gpu-layers auto --fit on`, `--fit-target 1024` (2048 en visión), caché KV
 `q8_0`, `--cache-ram 8192`, 6 hilos, `--reasoning auto` e `--image-min-tokens 2048` (heredado de Qwen3.6,
 mismo tipo de proyector `qwen3vl_merger`).
+
+- `--moe-cache-mib 4096` (desde el 2026-12-04, medido): caché en GPU de los expertos más usados de los que viven en
+  la CPU. `--fit` la descuenta al repartir. 4096 fue el óptimo a 262K (6144 y 8192 empeoran).
+- Batch/ubatch 2048 en texto (lee el prompt más rápido que 1024) y 1024 en visión: con el proyector, 2048 hace que
+  `--fit` saque capas enteras a la CPU (30 frente a 56 t/s).
+- Sin MTP: la cabeza integrada (`blk.40`) y el borrador externo dieron +12–21 % en código, y combinados con la
+  caché empeoraban el contexto largo o el total (ver `RESULTS.md`). El borrador externo se borró tras medirlo.
 
 - Muestreo de la tarjeta para razonamiento: `--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0`, sin penalizaciones.
 - `--reasoning-budget -1`: el modelo regula su razonamiento con `reasoning_effort`, y la tarjeta pide margen
@@ -42,14 +49,16 @@ mismo tipo de proyector `qwen3vl_merger`).
 - `reasoning_effort` admite `none`, `low`, `high` (por defecto) y `xhigh`. `medium` devuelve HTTP 400.
   `enable_thinking: false` equivale a `none`.
 
-## Validación (2026-12-04)
+## Validación (2026-12-04, configuración final)
 
 Detalle en `logs/validation/qwen4-35b-a3b-20261204/RESULTS.md`.
 
-- 262K texto: 46,5 t/s de decode con contexto corto; con 149.578 tokens de prompt, prefill de 1.579 t/s,
-  decode de 36,7 t/s, pico de VRAM 15.727 MiB y 33,3 GB de RAM libre como mínimo.
-- 262K visión: con 207.271 tokens de prompt, prefill de 1.363 t/s, decode de 30 t/s, pico de VRAM
-  15.537 MiB y 28,3 GB de RAM libre. La imagen de prueba se describe bien (rojo, verde y azul).
+- Texto (`-2048`, caché 4096): razonamiento a 68–70 t/s (antes ~47); con 150.605 tokens de prompt, prefill de
+  1.496 t/s y decode de 35,1 t/s; pico de VRAM 15.761 MiB y 24,2 GB de RAM libre como mínimo.
+- Visión (`-1024`, caché 4096): razonamiento a 57–59 t/s; con 208.195 tokens de prompt, prefill de 899 t/s
+  (1.363 sin caché) y decode de 29,2 t/s; pico de VRAM 14.614 MiB y 22,4 GB de RAM libre. La imagen de prueba se
+  describe bien (rojo, verde y azul).
+- Sin desbordamiento de VRAM: el contador `Shared Usage` del proceso apenas crece sobre la memoria fijada tras cargar.
 - Ambos perfiles: aguja encontrada, tool calling `get_weather {"location":"Madrid"}`, plantilla con `<think>`
   abierto, niveles de razonamiento y `Test-Llm.ps1` 2/2.
 - 1M (descartado): cargaba con 13,2 GB de RAM libre, pero `--fit` dejaba 10 de 42 capas en GPU
@@ -57,7 +66,7 @@ Detalle en `logs/validation/qwen4-35b-a3b-20261204/RESULTS.md`.
 
 ## Límites y no verificado
 
-- No se probó un prompt de más de 207K tokens ni varias imágenes por petición.
+- No se probó un prompt de más de 208K tokens ni varias imágenes por petición. La caché de expertos baja la lectura del prompt en visión (899 frente a 1.363 t/s a 208K).
 - Sin comparación de calidad con Qwen3.6 ni con otras cuantizaciones o tablas engram.
 - DSH, Pi y OpenCode no pueden enviar `reasoning_effort: "medium"` a este modelo (ver el changelog).
 - Los perfiles escuchan en `0.0.0.0:8080` sin autenticación: solo red privada de confianza y un perfil a la vez.

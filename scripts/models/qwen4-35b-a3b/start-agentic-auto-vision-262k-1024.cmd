@@ -8,8 +8,8 @@ set "SERVER=%LLM_ROOT%\runtimes\llama.cpp\b12974-cuda13.5\llama-server.exe"
 rem Model; the quant is split in two and shard 2 holds only the n-gram (engram) table, so it is named explicitly.
 set "MODEL_ARGS=--model "%LLM_ROOT%\models\qwen4-35b-a3b\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" --shard "%LLM_ROOT%\models\qwen4-35b-a3b\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf""
 
-rem Context and performance; no --override-tensor: any user override makes --fit abort.
-set "PERFORMANCE_ARGS=--gpu-layers auto --ctx-size 262144 --parallel 1 --cache-ram 8192 --flash-attn on --split-mode none --fit on --fit-target 2048 --threads 6 --threads-batch 6 --batch-size 1024 --ubatch-size 1024 --jinja"
+rem Context and performance; no --override-tensor: any user override makes --fit abort. --moe-cache-mib keeps the most used CPU experts on the GPU; --fit accounts for it (4096 measured best at 262K). Batch stays 1024: with the projector, 2048 makes --fit move whole layers to the CPU (30 vs 56 tok/s).
+set "PERFORMANCE_ARGS=--gpu-layers auto --ctx-size 262144 --parallel 1 --cache-ram 8192 --flash-attn on --split-mode none --fit on --fit-target 2048 --threads 6 --threads-batch 6 --batch-size 1024 --ubatch-size 1024 --moe-cache-mib 4096 --jinja"
 
 rem Network and API identity; the second alias is the profile ID this launcher serves to clients.
 set "NETWORK_ARGS=--host 0.0.0.0 --port 8080 --alias qwen4-35b-a3b,qwen4-35b-a3b-vision-262k"
