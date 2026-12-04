@@ -38,11 +38,16 @@ there. The drafter was built by hand with the same three tools and arguments, an
 | `start-text-262k.cmd` | `qwen4-35b-a3b-strata-262k` | 262144 | no |
 | `start-vision-131k.cmd` | `qwen4-35b-a3b-strata-vision-131k` | 131072 | yes, on the CPU |
 | `start-vision-262k.cmd` | `qwen4-35b-a3b-strata-vision-262k` | 262144 | yes, on the CPU |
+| `start-text-512k.cmd` | `qwen4-35b-a3b-strata-512k` | 524288 | no |
+| `start-vision-512k.cmd` | `qwen4-35b-a3b-strata-vision-512k` | 524288 | yes, on the CPU |
 
 - **Engine flags.** These are the ones `strata install` wrote:
   - `--expert-cache auto --prefill 4096 --vram-reserve-mib 512`;
   - `--kv int8`, Strata's default. It is not the Q4 cache the user ruled out;
-  - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at both contexts.
+  - `--kv-resident 32768`, the value `kv_resident_args` gives for this card and RAM at all three contexts;
+  - `--ple-io direct`, added on 2026-12-04 at the user's request. It reads the engram table (10.7 GiB) from the SSD
+    instead of RAM. Without it, Strata's residency policy loads the table into RAM when it fits, which the first
+    262K run did: that process used about 40 GB of RAM. The speed cost of the direct reads is not measured.
 - **MTP.** At start the server adds the drafter: `--mtp mtp-rt --spec 3 --spec-min-p 0.5` (`qwen4_mtp_mode: auto`).
 - **`model_name`.** It is `qwen4-35b-a3b-ud-q4_k_xl` in every profile. The server reads the build from it, and with
   any other name it turns MTP and pictures off (checked with `--plan`). The profile's own name goes in `aliases`,
@@ -64,6 +69,13 @@ Done on 2026-12-04:
   - each exits 0 with no notes;
   - each plan has `--mtp` and the expected context;
   - `--vision` appears only in the vision profiles.
+- The 512K profiles and `--ple-io direct` came later, while a profile was running. To avoid touching it, their run
+  configs were only checked as JSON, and the flag was found in the engine binary (`--ple-io direct|mmap|ram`); there
+  is no `--plan` run for them.
+- First run of `start-text-262k.cmd` by the user, before `--ple-io direct`:
+  - an 11,270-token prompt read at 4,709 tok/s, and 456 tokens generated at 155.8 tok/s;
+  - MTP accepted 170 of 238 drafts, and the expert cache hit rate was 93.7 %;
+  - only 376 MiB of VRAM were left free. Strata suggests `--vram-reserve-mib 1216` if decoding slows down.
 
 Not done, at the user's request: no profile was started. Load, VRAM, speed, MTP acceptance, pictures and tool calls
 are not measured. Strata's own setup warns that this build wants about 22 GB of VRAM and 64 GB of RAM. On this

@@ -44,8 +44,11 @@ the abliterated weights is not measured.
 | `start-text-262k.cmd` | `qwen4-35b-a3b-uncensored-strata-262k` | 262144 | no |
 | `start-vision-131k.cmd` | `qwen4-35b-a3b-uncensored-strata-vision-131k` | 131072 | yes, on the CPU |
 | `start-vision-262k.cmd` | `qwen4-35b-a3b-uncensored-strata-vision-262k` | 262144 | yes, on the CPU |
+| `start-text-512k.cmd` | `qwen4-35b-a3b-uncensored-strata-512k` | 524288 | no |
+| `start-vision-512k.cmd` | `qwen4-35b-a3b-uncensored-strata-vision-512k` | 524288 | yes, on the CPU |
 
-- **Engine flags and reasoning.** Same as the Unsloth profiles.
+- **Engine flags and reasoning.** Same as the Unsloth profiles, including `--ple-io direct`. Here the table read
+  from the SSD is the Q5_0 one inside the single GGUF.
 - **`model_name`.** It is also `qwen4-35b-a3b-ud-q4_k_xl`, which the server needs to enable MTP and pictures. The
   file is run as Strata's GGUF build, which is what it is technically.
 
@@ -55,7 +58,7 @@ Done on 2026-12-04:
 
 - `Test-ModelIntegrity.ps1 -RootDirectory .\strata`: 1 of 1 artifact passes.
 - `strata serve --plan` on the four profiles: each exits 0 with no notes, and each plan has `--mtp` and the expected
-  context.
+  context. The 512K profiles and `--ple-io direct` came later and were only checked as JSON (see the Unsloth card).
 
 Not done, at the user's request: no profile was started.
 

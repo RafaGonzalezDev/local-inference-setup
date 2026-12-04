@@ -30,7 +30,7 @@ MODELS = {
 # Shared by both models: the MTP drafter Strata builds from Qwen/Qwen4-35B-A3B (base weights) and the BF16 projector.
 MTP_RT = UNSLOTH / "mtp-rt"
 MMPROJ = UNSLOTH / "mmproj-BF16.gguf"
-CONTEXTS = {"131k": 131072, "262k": 262144}
+CONTEXTS = {"131k": 131072, "262k": 262144, "512k": 524288}
 
 LAUNCHER = r"""@echo off
 setlocal
@@ -67,12 +67,14 @@ endlocal & exit /b %EXIT_CODE%
 
 def engine_args(m, ctx, vision):
     trunk = str(m["dir"] / "trunk40.gguf")
-    args = ["--pack", str(m["pack"]), "--native", trunk, "--native-dense-gguf", trunk, "--ple-gguf", str(m["ple"]),
+    # --ple-io direct: the engram table is always read from the SSD (user's choice, 2026-12-04); by default the
+    # residency policy loads its 10.7 GiB into RAM when it fits.
+    args = ["--pack", str(m["pack"]), "--native", trunk, "--native-dense-gguf", trunk, "--ple-gguf", str(m["ple"]), "--ple-io", "direct",
             "--expert-profile", str(m["dir"] / "expert-profile-40x256.bin"), "--expert-cache", "auto", "--prefill", "4096",
             "--vram-reserve-mib", "512", "--kv", "int8"]
     if vision:
         args.append("--vision")
-    # --kv-resident 32768: qwen4_family.kv_resident_args(15.9 GB VRAM, 62 GB RAM, ctx, kv=int8) gives 32768 at 131K and 262K.
+    # --kv-resident 32768: qwen4_family.kv_resident_args(15.9 GB VRAM, 62 GB RAM, ctx, kv=int8) gives 32768 at 131K, 262K and 512K.
     return args + ["--spec", "2", "--max-context", str(ctx), "--kv-resident", "32768"]
 
 

@@ -130,7 +130,8 @@ visión. Por eso el alias de cada perfil para los clientes va en `aliases`, no e
 .\strata\scripts\models\qwen4-35b-a3b-uncensored-strata\start-vision-262k.cmd
 ```
 
-Cada modelo de Qwen4 tiene `start-text-131k`, `start-text-262k`, `start-vision-131k` y `start-vision-262k`.
+Cada modelo de Qwen4 tiene `start-text-131k`, `-262k` y `-512k`, y `start-vision-131k`, `-262k` y `-512k`. Todos leen
+la tabla engram desde el SSD (`--ple-io direct`); sin ese flag, Strata la carga en RAM si cabe (10,7 GiB).
 
 Para volver a 0.2.22 con Flash-Next, detén el servidor y usa `start-text-131k-0.2.22.cmd`,
 `start-text-200k-0.2.22.cmd` o `start-text-262k-0.2.22.cmd` en la misma carpeta. Conservan los alias y el puerto;
