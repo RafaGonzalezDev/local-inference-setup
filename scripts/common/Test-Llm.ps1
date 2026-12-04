@@ -153,7 +153,8 @@ function Get-LauncherPlan {
     }
 
     $artifactPaths = New-Object 'System.Collections.Generic.List[string]'
-    foreach ($pathArgument in @('--model', '--mmproj', '--spec-draft-model')) {
+    # --shard names one extra split file explicitly (Qwen4 keeps its n-gram table in shard 2), so it is validated like --model.
+    foreach ($pathArgument in @('--model', '--shard', '--mmproj', '--spec-draft-model')) {
         if ($arguments -contains $pathArgument) {
             $pathValue = Get-NormalizedPath -Path (Get-ArgumentValue -Arguments $arguments.ToArray() -Name $pathArgument)
             if ($RequireFiles -and -not (Test-Path -LiteralPath $pathValue -PathType Leaf)) {
