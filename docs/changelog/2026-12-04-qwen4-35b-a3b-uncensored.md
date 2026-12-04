@@ -17,7 +17,7 @@ midieron con la cuantización de Unsloth. Sin arrancar, a petición del usuario:
 ## Validación
 
 - `Test-Llm.ps1 -ConfigurationOnly` sin filtros: 60/60.
-- Descarga en curso al cerrar el cambio (Hugging Face la limitó a 1–5 MB/s pasado el 70 %). `Download-Model.ps1`
-  comprueba tamaño y SHA-256 antes de instalar y reanuda el `.partial`; pendiente `Test-ModelIntegrity.ps1` y
-  `Test-Llm.ps1 -ConfigurationOnly -RequireInstalledFiles` cuando termine.
+- Descarga terminada a las 17:20 (Hugging Face la limitó a 1–5 MB/s pasado el 70 %): `Download-Model.ps1` comprobó
+  tamaño y SHA-256 de los dos artefactos; `Test-ModelIntegrity.ps1`: 2/2.
+- `Test-Llm.ps1 -ConfigurationOnly -RequireInstalledFiles` sin filtros: 60/60.
 - Pendiente: arranque, calibración y prueba funcional de los cuatro perfiles (las hará el usuario).

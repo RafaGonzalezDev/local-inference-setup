@@ -45,8 +45,8 @@ de `reasoning_effort` (`xhigh`, `high`, `low` y `off`), así que los clientes us
 
 ## Validación (2026-12-04)
 
-- Descarga e integridad: en curso al crear la ficha (ver el changelog).
-- `Test-Llm.ps1 -ConfigurationOnly` sin filtros pasa.
+- Descarga e integridad: los dos artefactos verificados (tamaño y SHA-256); `Test-ModelIntegrity.ps1` 2/2.
+- `Test-Llm.ps1 -ConfigurationOnly -RequireInstalledFiles` sin filtros pasa.
 - Sin arrancar, a petición del usuario: lo prueba él manualmente. Sin calibración bajo carga ni prueba funcional
   (razonamiento, herramientas, visión).
 
