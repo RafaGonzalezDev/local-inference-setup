@@ -97,6 +97,8 @@ Later on 2026-12-04 the llama.cpp models `qwen4-35b-a3b` and `qwen4-35b-a3b-unce
 
 The same night the user retired 14 more llama.cpp models with their launchers, manifests and weights (about 199 GB): `tiel-coder-35b-a3b`, `nail-qwen3.6-35b-a3b`, `occult-nail-1.0-35b-a3b`, `cyber-tiel-coder-35b-a3b`, `nemotron-3.5-lightning-30b-a3b`, `flint`, `apex-35b-v1.0`, the four LFM3 models, `qwen3.6-35b-a3b`, `ornith-1.5-9b` and `gemma-4-26b-a4b-it-qat`. The llama.cpp catalog keeps only the three Gemma 4 models below; `experimental/` lost its Occult-Nail launchers and `Start-Assistant` ([changelog](docs/changelog/2026-12-04-llamacpp-model-set-retirement.md)).
 
+Right after, the user retired Inkling 2 Mini everywhere: the Basalt sub-root with its runtime 0.5.7 and `inkling-2-mini-nvfp4-mx8`, and `inkling-2-mini-gsq-rco-iq3_s` on Strata with its `strata-inkling` component (about 32 GB). Strata keeps Qwen3.8 Flash Next and both Qwen4 models ([changelog](docs/changelog/2026-12-04-basalt-inkling-removal.md)).
+
 The publisher is the Hugging Face organization whose GGUF files are installed; each
 manifest pins the exact repository and revision.
 
@@ -121,8 +123,7 @@ manifest pins the exact repository and revision.
 │   ├── overview/                 # General documentation and model cards
 │   └── changelog/                # Change history
 ├── experimental/                 # Separate root outside the catalog (see its README)
-├── strata/                       # Qwen3.8 Flash Next, Inkling 2 Mini and Qwen4 on Strata, outside the llama.cpp catalog but registered in the clients (see its README)
-├── basalt/                       # Inkling 2 Mini on Basalt, outside the llama.cpp catalog but registered in the clients (see its README)
+├── strata/                       # Qwen3.8 Flash Next and Qwen4 on Strata, outside the llama.cpp catalog but registered in the clients (see its README)
 ├── speech/                       # Speech models on NeMo-Speech.cpp, outside the catalog and its clients (see its README)
 ```
 
@@ -215,7 +216,6 @@ Functional tests control and close only the process tree they initiate.
 - [How to add a model](docs/overview/adding-a-model.md)
 - [Model cards](docs/overview/models)
 - [Speech transcription (Nemotron 3.5 Transcribe, port 8090)](speech/README.md)
-- [Qwen3.8 Flash Next, Inkling 2 Mini and Qwen4 on Strata (port 8080)](strata/README.md)
-- [Inkling 2 Mini on Basalt (port 8080)](basalt/README.md)
+- [Qwen3.8 Flash Next and Qwen4 on Strata (port 8080)](strata/README.md)
 - [Self-contained launcher ADR](docs/adr/ADR-0001-self-contained-model-launchers.md)
 - [Architecture change](docs/changelog/2026-08-07-self-contained-launchers.md)

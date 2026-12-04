@@ -9,20 +9,20 @@ resto del catálogo (desde el 2026-11-22).
 | Catálogo y manifiestos | `strata/config/catalog.psd1`, `strata/config/models/<model-id>.psd1` |
 | Pesos de Flash-Next (GGUF) | `models/qwen3.8-flash-next-gsq-rco/IQ3_XXS/` |
 | Datos preparados de Flash-Next | `models/qwen3.8-flash-next-gsq-rco/strata-data/` (paquete `packs/iq3_xxs`, borrador `dflash2/`) |
-| Pesos de Inkling | `models/inkling-2-mini-gsq-rco-iq3_s/` (GGUF, `dflash2.safetensors`, `Inkling-2-Mini-Vision-v2.strata`; tokenizador en `strata-data/`) |
 | Pesos de Qwen4 (GGUF) | `models/qwen4-35b-a3b/` (shards de Unsloth, `mmproj-BF16.gguf`) y `models/qwen4-35b-a3b-uncensored/` (un solo GGUF de AtomicChat), los de sus antiguos perfiles de llama.cpp, retirados el 2026-12-04 |
 | Datos preparados de Qwen4 | en cada carpeta de pesos: `trunk40.gguf` (la vista de 40 bloques sin el bloque MTP ni la tabla engram), `expert-profile-40x256.bin` y `strata-data/packs/<pack>` (con el tokenizador); el borrador `mtp-rt/` está solo en la de Unsloth y lo comparten ambos modelos |
-| Runtime | `runtimes/strata/0.2.23/` (Terminal 0.1.70; `strata-engine` y `strata-inkling` 0.1.70 CUDA 13), el de los lanzadores sin sufijo de Flash-Next e Inkling; `runtimes/strata/0.2.26/` (Terminal 0.1.74; `strata-q4-lite` 0.1.74 CUDA 13), solo para Qwen4; `runtimes/strata/0.2.22/` de respaldo para Flash-Next (Terminal y motor 0.1.69 CUDA 13) |
+| Runtime | `runtimes/strata/0.2.23/` (Terminal 0.1.70; `strata-engine` 0.1.70 CUDA 13), el de los lanzadores sin sufijo de Flash-Next; `runtimes/strata/0.2.26/` (Terminal 0.1.74; `strata-q4-lite` 0.1.74 CUDA 13), solo para Qwen4; `runtimes/strata/0.2.22/` de respaldo para Flash-Next (Terminal y motor 0.1.69 CUDA 13) |
 | Lanzadores | `strata/scripts/models/<model-id>/start-<text\|vision>-<ctx>[-0.2.22].cmd` |
 | Configuración del motor | `strata/scripts/models/<model-id>/<text\|vision>-<ctx>[-0.2.22].json` |
-| Fichas | [qwen3.8-flash-next-gsq-rco](../docs/overview/models/qwen3.8-flash-next-gsq-rco.md), [inkling-2-mini-gsq-rco-iq3_s](../docs/overview/models/inkling-2-mini-gsq-rco-iq3_s.md), [qwen4-35b-a3b-strata](../docs/overview/models/qwen4-35b-a3b-strata.md), [qwen4-35b-a3b-uncensored-strata](../docs/overview/models/qwen4-35b-a3b-uncensored-strata.md) |
+| Fichas | [qwen3.8-flash-next-gsq-rco](../docs/overview/models/qwen3.8-flash-next-gsq-rco.md), [qwen4-35b-a3b-strata](../docs/overview/models/qwen4-35b-a3b-strata.md), [qwen4-35b-a3b-uncensored-strata](../docs/overview/models/qwen4-35b-a3b-uncensored-strata.md) |
 
 Se probaron y retiraron el Coder de ISTA-DASLab (ver su
 [ficha](../docs/overview/models/qwen3.8-flash-next-gsq-rco-coder.md)) e Inkling 2 Mini en SQ-15 con 0.2.19 y en el
 GGUF `UD-Q4_K_XL` de Unsloth con 0.2.20 y 0.2.21 (ver sus fichas, [SQ-15](../docs/overview/models/inkling-2-mini-sq-15.md) y
 [UD-Q4_K_XL](../docs/overview/models/inkling-2-mini-ud-q4_k_xl.md)). Strata 0.2.21 se descartó el 2026-11-24 y 0.2.20
-se borró el 2026-11-28, cuando el usuario midió 0.2.22 claramente por encima. Inkling vuelve con 0.2.23 en el GGUF
-GSQ-RCO IQ3_S, que tiene kernels propios y el borrador DFlash 2.
+se borró el 2026-11-28, cuando el usuario midió 0.2.22 claramente por encima. Inkling volvió con 0.2.23 en el GGUF
+GSQ-RCO IQ3_S y se retiró del todo el 2026-12-04, junto con Basalt
+([changelog](../docs/changelog/2026-12-04-basalt-inkling-removal.md)).
 
 ## Instalación
 
@@ -52,12 +52,6 @@ New-Item -ItemType Directory "$root\appdata\Local\Strata\install" -Force
 & "$root\strata.cmd" install --family qwen --model IQ3_XXS --gguf-dir D:\LLM\models\qwen3.8-flash-next-gsq-rco\IQ3_XXS `
   --data-dir D:\LLM\models\qwen3.8-flash-next-gsq-rco\strata-data --context 131072 --vision no --host 0.0.0.0 --port 8080 `
   --no-browser --drafter dflash2 --yes --no-start
-
-# Inkling 2 Mini GSQ-RCO IQ3_S: weights, then the strata-inkling component and the tokenizer (one run per context and vision choice)
-.\scripts\setup\Download-Model.ps1 -Model inkling-2-mini-gsq-rco-iq3_s -RootDirectory .\strata
-$m = 'D:\LLM\models\inkling-2-mini-gsq-rco-iq3_s'
-& "$root\strata.cmd" install --family inkling-2-mini --model GSQ-RCO-IQ3_S --gguf-dir $m --data-dir "$m\strata-data" `
-  --context 131072 --vision yes --host 0.0.0.0 --port 8080 --no-browser --yes --no-start
 
 .\scripts\common\Test-ModelIntegrity.ps1 -RootDirectory .\strata
 ```
@@ -109,9 +103,7 @@ exit /b %ERRORLEVEL%
 ```
 
 Los JSON de Flash-Next son copias de `install\strata-iq3_xxs.json` con `model_name` y `log` cambiados, más
-`--vram-reserve-mib 1536` en `args` y, en los de 200K y 262K, `--max-context 204800` o `262144`. Los de Inkling son
-copias de `install\strata-inkling-2-mini-gsq-rco-iq3_s.json`, escrito por `strata install` para cada contexto y
-elección de visión, con `model_name` y `log` cambiados y `"drafting": "dflash2"` (ver la ficha). El servidor lee
+`--vram-reserve-mib 1536` en `args` y, en los de 200K y 262K, `--max-context 204800` o `262144`. El servidor lee
 `args`, no `args_written`: un cambio de contexto va en ambos, junto con `model_name` y `log`.
 
 Los JSON de Qwen4 los genera [make-qwen4-profiles.py](scripts/make-qwen4-profiles.py) a partir de
@@ -124,8 +116,6 @@ visión. Por eso el alias de cada perfil para los clientes va en `aliases`, no e
 
 ```powershell
 .\strata\scripts\models\qwen3.8-flash-next-gsq-rco\start-text-131k.cmd
-.\strata\scripts\models\inkling-2-mini-gsq-rco-iq3_s\start-text-262k.cmd
-.\strata\scripts\models\inkling-2-mini-gsq-rco-iq3_s\start-vision-262k.cmd
 .\strata\scripts\models\qwen4-35b-a3b-strata\start-text-131k.cmd
 .\strata\scripts\models\qwen4-35b-a3b-uncensored-strata\start-vision-262k.cmd
 ```
@@ -138,8 +128,7 @@ prompt cayó de unos 4.500 a 749 tok/s.
 
 Para volver a 0.2.22 con Flash-Next, detén el servidor y usa `start-text-131k-0.2.22.cmd`,
 `start-text-200k-0.2.22.cmd` o `start-text-262k-0.2.22.cmd` en la misma carpeta. Conservan los alias y el puerto;
-no hay que cambiar de modelo en los clientes. Sus logs llevan el sufijo `-0.2.22.log`. Inkling solo tiene
-lanzadores de 0.2.23: el motor de 0.2.22 rechaza los archivos nuevos.
+no hay que cambiar de modelo en los clientes. Sus logs llevan el sufijo `-0.2.22.log`.
 
 Escucha en `0.0.0.0:8080` (API OpenAI y Anthropic en `/v1`), sin autenticación, como los perfiles de llama.cpp: solo
 red privada y uno a la vez en ese puerto. Parada con `Ctrl+C`. `Test-Llm.ps1` no cubre este subárbol. El log del
@@ -149,7 +138,5 @@ servidor va a `logs/strata/`. Para comprobar la configuración sin cargar el mod
 & .\runtimes\strata\0.2.23\strata.cmd serve --profile .\strata\scripts\models\qwen3.8-flash-next-gsq-rco\text-131k.json --host 0.0.0.0 --port 8080 --plan
 ```
 
-Con Inkling, `--plan` no consulta el motor: muestra `--draft dflash2` sin `--draft-beam 1 --draft-adapt` y avisa de
-que el motor «no lee imágenes». Al arrancar, el servidor pregunta con `--info` (`images=1 spec_opts=1`) y pasa ambos.
 Los perfiles de Qwen4 se comprueban con `runtimes\strata\0.2.26\strata.cmd`; su plan muestra ya `--mtp`, `--spec 3` y,
 en los de visión, `--vision`.

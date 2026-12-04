@@ -1,5 +1,8 @@
 # inkling-2-mini-gsq-rco-iq3_s (Strata)
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos, y sus
+> alias salieron de los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-basalt-inkling-removal.md)).
+
 Inkling 2 Mini de Thinking Machines (transformer en bucle de 24 capas, las 12 centrales recorridas tres veces; MoE de
 128 expertos, 8 activos por token; 26,2B parámetros, 3,4B activos; contexto nativo de 1M) en el GGUF GSQ-RCO IQ3_S
 de IST Austria DASLab, con el borrador DFlash 2. Servido por el motor `strata-inkling` de Strata 0.2.23, no por

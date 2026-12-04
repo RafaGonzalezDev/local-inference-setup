@@ -236,6 +236,7 @@ Cada commit anterior del mismo tipo sirve de plantilla: `git log -3 --stat` en c
 - 2026-12-04: a petición del usuario, la reserva de VRAM de los 16 perfiles de Qwen4 en Strata baja de 1536 a `--vram-reserve-mib 1024`, por debajo de los 1216 que sugiere Strata. Sin cambios de alias en los clientes ([changelog](docs/changelog/2026-12-04-strata-qwen4-vram-reserve-1024.md)).
 - 2026-12-04: baja de `qwen4-35b-a3b` y `qwen4-35b-a3b-uncensored` en llama.cpp (decisión del usuario: Strata es mucho más rápido): catálogo, manifiestos, ocho lanzadores, proyectores F16 y runtime `b12974-cuda13.5`; los pesos siguen para Strata. En las 16 entradas de Qwen4 en Strata, Pi y OpenCode dejan de enviar `thinking_budget_tokens`, y el límite de salida pasa a 32.768/65.536/131.072/262.144 (131K/262K/512K/1M) en los tres clientes. Clientes: 54 alias; copias `cordis.patch.yml.bak-20261204-232824-qwen4-llamacpp-removal` (DSH global) y `*.bak-20261204-233353-qwen4-llamacpp-removal` (WSL: Pi, OpenCode y `model.json`, este sin cambios) ([changelog](docs/changelog/2026-12-04-qwen4-llamacpp-removal.md)).
 - 2026-12-04: retirada de 14 modelos de llama.cpp con lanzadores, manifiestos y pesos (198,8 GB): Tiel Coder, Nail, Occult Nail, Cyber Tiel, Nemotron 3.5 Lightning, Flint, Apex, los cuatro LFM3, Qwen3.6, Ornith 1.5 9B y Gemma 4 26B QAT. Quedan los tres Gemma 4 (12B, 12B Uncensored y E4B). En `experimental/` se borran `Start-Assistant` y los lanzadores de Occult-Nail. Clientes: 38 alias; copias `cordis.patch.yml.bak-20261204-234118-llamacpp-model-removal` (DSH global) y `*.bak-20261204-234231-llamacpp-model-removal` (WSL: Pi, OpenCode y `model.json`) ([changelog](docs/changelog/2026-12-04-llamacpp-model-set-retirement.md)).
+- 2026-12-04: retirada de Basalt (subárbol, runtime 0.5.7, instalador e `inkling-2-mini-nvfp4-mx8`) y de `inkling-2-mini-gsq-rco-iq3_s` en Strata, con el componente `strata-inkling` (31,8 GB). El `data_dir` de Strata 0.2.23 pasa a la carpeta de Flash-Next. El espejo deja de incluir `basalt/`. Clientes: 33 alias; copias `cordis.patch.yml.bak-20261204-235321-basalt-inkling-removal` (DSH global) y `*.bak-20261204-235343-basalt-inkling-removal` (WSL) ([changelog](docs/changelog/2026-12-04-basalt-inkling-removal.md)).
 - Los 20 perfiles calibrados bajo carga (los 12 de `UD-Q4_K_XL` nuevos el 2026-10-28, los 2 de Nemotron el
   2026-10-29 y los 2 de Flint el 2026-10-30). El contrato de razonamiento completo solo se verificó en Occult Nail, Nemotron y en las versiones
   anteriores de Tiel y Nail.
@@ -289,7 +290,7 @@ Cada commit anterior del mismo tipo sirve de plantilla: `git log -3 --stat` en c
 
 # Espejo: solo deben diferir archivos ignorados (.gitignore, LICENSE, logs, packages, tests)
 git -C C:\Users\rafat\Desktop\Code\local-inference-setup status -sb
-foreach ($d in 'AGENTS.md','README.md','handoff.md','config','docs','scripts','strata','basalt') { git diff --no-index --stat "D:\LLM\$d" "C:\Users\rafat\Desktop\Code\local-inference-setup\$d" }
+foreach ($d in 'AGENTS.md','README.md','handoff.md','config','docs','scripts','strata') { git diff --no-index --stat "D:\LLM\$d" "C:\Users\rafat\Desktop\Code\local-inference-setup\$d" }
 ```
 
 ```bash
@@ -311,13 +312,8 @@ for f in /d/LLM/strata/scripts/models/*/*.json; do
   if grep -q '"aliases"' "$f"; then grep -A1 '"aliases"' "$f" | tail -1 | tr -d ' ",'
   else grep -o '"model_name": "[^"]*"' "$f" | sed 's/.*: "//;s/"$//'; fi
 done >> served.txt
-# Basalt profiles: the alias is the `alias` of each config
-grep -ho '"alias": "[^"]*"' /d/LLM/basalt/scripts/models/*/*.json | sed 's/.*: "//;s/"$//' >> served.txt
+# Desde el 2026-12-04 todos los alias servidos están registrados en los clientes (ver AGENTS.md)
 sort -o served.txt served.txt
-# LFM3 Audio no se registra en ningún cliente (ninguno envía audio)
-sed -i '/^lfm3-audio-2b-audio-32k$/d' served.txt
-# Desde el 2026-11-22 los clientes solo registran estos modelos (decisión del usuario; ver AGENTS.md)
-grep -E '^(qwen3\.8-flash-next-gsq-rco|inkling-2-mini-nvfp4-mx8|inkling-2-mini-gsq-rco-iq3_s|qwen4-35b-a3b-strata|qwen4-35b-a3b-uncensored-strata|gemma-4-12b-it-qat|gemma-4-12b-uncensored-balanced|gemma-4-e4b-it-qat)-' served.txt > served.keep && mv served.keep served.txt
 node -e "
 const fs=require('fs');const srv=fs.readFileSync('served.txt','utf8').trim().split('\n');
 const Y=require('C:/Users/rafat/.dsh/audit-dsh/extracted/dsh/node_modules/yaml');

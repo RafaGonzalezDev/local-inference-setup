@@ -1,5 +1,8 @@
 # inkling-2-mini-nvfp4-mx8 (Basalt)
 
+> **Retirado el 2026-12-04** (decisión del usuario): se borraron sus lanzadores, su manifiesto y sus pesos, y sus
+> alias salieron de los clientes. Ficha histórica ([changelog](../../changelog/2026-12-04-basalt-inkling-removal.md)).
+
 Inkling 2 Mini de Thinking Machines (transformer en bucle de 24 capas, las 12 centrales recorridas tres veces; MoE de
 128 expertos, 8 activos por token; contexto nativo de 1M) en el paquete `.basalt` de su autor, servido por
 [Basalt](https://github.com/jesdga95/basalt) 0.5.7, no por llama.cpp ni Strata. Instalación y uso en
